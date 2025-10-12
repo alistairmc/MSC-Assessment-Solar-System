@@ -29,7 +29,7 @@ def main():
     ui_title = "Solar System Information"
     ui_bg_color = "black"
     root.title(ui_title)
-    root.geometry(f"{ui_width}x{ui_height}")
+    root.geometry(f"{ui_width}x{ui_height}+0+0")
     root.resizable(False, False)
     
     root.columnconfigure(0, weight=1)
