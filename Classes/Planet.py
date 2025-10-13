@@ -45,5 +45,5 @@ class Planet:
         return ','.join(self.moons)
     
     def __str__(self):
-        return f"Name: {self.name}, Type:{self.ptyp}, Number of moons: {self.get_number_of_moons()}"
+        return f"Name: {self.name}, Type:{self.ptyp}, Number of moons: {self.get_number_of_moons()}, Description: {self.description}"
 

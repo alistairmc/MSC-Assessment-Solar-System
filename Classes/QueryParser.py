@@ -13,14 +13,15 @@ class QueryParser:
 
     Methods
     -------
-    """
+    """   
 
-    def __init__(self, planet_list, dwarf_planet_list, moon_list):
+    def __init__(self, solar_system):
         self._query = ""
         self._query_list = []
-        self._moon_list = moon_list
-        self._planet_list = planet_list
-        self._dwarf_planet_list = dwarf_planet_list
+        self._query_solar_system = solar_system
+        self._moon_list = solar_system.get_list_of_all_moon_names()
+        self._planet_list = solar_system.get_list_of_planet_names()
+        self._dwarf_planet_list = solar_system.get_list_of_dwarf_planet_names()
         self._sun = ["Sun"]
         self._data_properties = ["Everything", "Mass", "Distance", "Moons", "All"]
         self._question_words = ["Big", "Small", "Massive", "Close", "Far", "Many", "Has", "Which", "Planet", "Planets", "Moon", "Moons", "Most", "Least", "Dwarf", "Larger", "Smaller", "in"]
@@ -61,6 +62,7 @@ class QueryParser:
     
     def parse_query(self):
         tmp_status = False
+        # Count lists if all empty not a valid query set status to False.
         tmp_valid_test = self.__get_items_from_list(self._planet_list) + self.__get_items_from_list(self._dwarf_planet_list) + self.__get_items_from_list(self._moon_list) + self.__get_items_from_list(
             self._sun) + self.__get_items_from_list(self._data_properties) + self.__get_items_from_list(self._question_words) + self.__get_items_from_list(self._ui_words)
         if len(tmp_valid_test) > 0:
@@ -89,6 +91,11 @@ class QueryParser:
                     case "exit":
                         return_msg = "exit"
             
+            # Single planet check
+            if len(self._parsed_query["planets"]) == 1 and len(self._parsed_query["dwarf_planets"]) == 0 and len(self._parsed_query["moons"]) == 0 and len(self._parsed_query["sun"]) == 0 and len(self._parsed_query["question_words"]) == 0:
+                return_msg = self._query_solar_system.get_planet_by_name(self._parsed_query["planets"][0])
+
+            print(self._parsed_query)
         else:
             return_msg = "No valid query to search, try 'help' for instructions."
         return return_msg

@@ -36,7 +36,7 @@ class SolarSystem:
         return len(self.dwarf_planets)
     
     def get_planet_by_name(self, planet_name):
-        searched_planet = [planet for planet in self.planets if planet.name == planet_name]
+        searched_planet = [planet for planet in self.planets if planet.name == planet_name.title()]
         if not searched_planet:
             return_value = None
         else:
