@@ -61,6 +61,22 @@ class SolarSystem:
             return_value = searched_planet[0]
         return return_value
     
+    def get_dwarf_planet_by_name(self, dwarf_planet_name):
+        """Return the `Dwarf Planet` with a matching name, if present.
+
+        Args:
+            planet_name (str): Name to search for.
+
+        Returns:
+            Dwarf Planet | None: Matched dwarf planet or None if not found.
+        """
+        searched_dwarf_planet = [dwarf_planet for dwarf_planet in self.dwarf_planets if dwarf_planet.name == dwarf_planet_name.title()]
+        if not searched_dwarf_planet:
+            return_value = None
+        else:
+            return_value = searched_dwarf_planet[0]
+        return return_value
+    
     def get_list_of_planet_names(self):
         """Return a list of planet names."""
         planet_list = []

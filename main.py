@@ -44,7 +44,6 @@ def main(display_mode):
             search_result = the_query.process_query()
             if search_result == "exit":
                 exit_state = True
-            print(search_result)
             
     elif display_mode == gui_mode:
         print("Running in GUI mode.")
@@ -77,12 +76,12 @@ if __name__ == "__main__":
         if input_param == text_mode or input_param == gui_mode:
             input_mode = input_param
     else:
-        user_input = input(f"Please select a view mode type either {text_mode} or {gui_mode}, pressing enter will default to {text_mode}")
+        user_input = input(f"Please select a view mode type either {text_mode} or {gui_mode}, pressing enter will default to {text_mode}: ")
         # Check input is valid
         if user_input == text_mode or user_input == gui_mode:
             input_mode = user_input
         else:
-            user_input = input(f"You typed the mode incorrectly type either {text_mode} or {gui_mode}, an incorrect value will default to {text_mode}")
+            user_input = input(f"You typed the mode incorrectly type either {text_mode} or {gui_mode}, an incorrect value will default to {text_mode}: ")
             # Check input is valid
             if user_input == text_mode or user_input == gui_mode:
                 input_mode = user_input

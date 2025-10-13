@@ -11,6 +11,7 @@ class Planet:
     - moons (list[str]): Names of moons.
     - ptyp (str | list[str]): Body type, e.g. "planet" or "dwarf planet".
     """
+    
     def __init__(self, name, description, mass, distanceFromSun, moons, ptyp = None):
         """Initialize a Planet instance.
 
@@ -61,8 +62,20 @@ class Planet:
         Returns:
             str: Comma-separated moon names; empty string if none.
         """
-        return ','.join(self.moons)
+        return ', '.join(self.moons)
     
+    def print_text_mode(self):
+        print(f"Name: {self.name}")
+        print(f"Type: {self.ptyp.title()}")
+        print(f"Mass: {self.get_formated_mass()}")
+        print(f"Distance from the Sun: {self.get_formated_distance_from_sun()}")
+        print(f"Moons: {self.get_formated_moons()}")
+        print(f"Description: {self.description}")
+    
+    def print_mass_text_mode(self):
+        print(f"Name: {self.name}")
+        print(f"Mass: {self.get_formated_mass()}")
+        
     def __str__(self):
         """Return a concise string representation of the planet/dwarf planet."""
         return f"Name: {self.name}, Type:{self.ptyp}, Number of moons: {self.get_number_of_moons()}, Description: {self.description}"

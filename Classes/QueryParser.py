@@ -34,8 +34,13 @@ class QueryParser:
         self._planet_list = solar_system.get_list_of_planet_names()
         self._dwarf_planet_list = solar_system.get_list_of_dwarf_planet_names()
         self._sun = ["Sun"]
-        self._data_properties = ["Everything", "Mass", "Distance", "Moons", "All"]
-        self._question_words = ["Big", "Small", "Massive", "Close", "Far", "Many", "Has", "Which", "Planet", "Planets", "Moon", "Moons", "Most", "Least", "Dwarf", "Larger", "Smaller", "in"]
+        self._mass_direct_alt_words = ["Big", "Small", "Massive", "Mass"]
+        self._mass_compare_alt_words = ["Larger", "Smaller", "Bigger"]
+        self._moons_direct_alt_words = ["Many", "Moon", "Moons", "Most", "Least"]
+        self._solar_system_alt_words = ["Many", "Planets"]
+        self._sun_alt_words = ["Close", "Far", "Distance"]
+        self._data_properties = ["Everything", "Moons", "All"] + self._mass_direct_alt_words
+        self._question_words = ["Has", "Which", "Planet", "Dwarf", "In"] + self._mass_compare_alt_words + self._moons_direct_alt_words + self._solar_system_alt_words + self._sun_alt_words
         self._ui_words = ["Help", "Exit"]
         self._parsed_query = {
                     "status": True,
@@ -61,7 +66,7 @@ class QueryParser:
         for item in self._query_list:
             # Check if word is in the list.
             if item.title() in the_list:
-                item_list.append(item)
+                item_list.append(item.title())
         return item_list
     
     def __clean_string(self, the_string):
@@ -120,15 +125,51 @@ class QueryParser:
                 }
         return self._parsed_query
 
+    def _print_single_full_result(self, search_planet):
+        # Search planets
+        search_result = self._query_solar_system.get_planet_by_name(search_planet)
+        # If no results search dwarf planets
+        if not search_result:
+            search_result = self._query_solar_system.get_dwarf_planet_by_name(search_planet)
+        if not search_result:
+            return False
+        search_result.print_text_mode()
+        return True
+    
+    def _print_single_mass_result(self, search_planet):
+        # Search planets
+        search_result = self._query_solar_system.get_planet_by_name(search_planet)
+        # If no results search dwarf planets
+        if not search_result:
+            search_result = self._query_solar_system.get_dwarf_planet_by_name(search_planet)
+        if not search_result:
+            return False
+        search_result.print_mass_text_mode()
+        return True
+
+    def _print_sun_message(self):
+        print("I have no specific information on the Sun, you can ask questions like 'How far is pluto from the sun?',")
+        
+    def _print_number_planets(self):
+        print(f"There are {self._query_solar_system.number_of_planets()} planets and {self._query_solar_system.number_of_dwarf_planets()} dwarf planets") 
+    
+    def _print_in_planet_list(self, the_planet):
+        print(f"{the_planet} is in the list of planets.")
+        
+    def _print_in_dwarf_planet_list(self, the_planet):
+        print(f"{the_planet} is in the list of dwarf planets.")
+        
+    def _print_not_in_either_list(self, the_planet):
+        print(f"{the_planet} is not in the list of planets or dwarf planets.")
+        
     def process_query(self):
         """Produce a response for the current parsed query.
 
         Returns:
             str | Planet: Help text, exit signal, error text, or a `Planet` on direct single-planet queries.
         """
+        return_msg = "No valid query to search, try 'help' for instructions."
         if self._parsed_query["status"]:
-            return_msg = f"Query: {self._query}"
-            
             # Check for UI commands.
             for ui_word in self._parsed_query["ui_words"]:
                 match ui_word.lower():
@@ -137,13 +178,53 @@ class QueryParser:
                     case "exit":
                         return_msg = "exit"
             
-            # Single planet check
-            if len(self._parsed_query["planets"]) == 1 and len(self._parsed_query["dwarf_planets"]) == 0 and len(self._parsed_query["moons"]) == 0 and len(self._parsed_query["sun"]) == 0 and len(self._parsed_query["question_words"]) == 0:
-                return_msg = self._query_solar_system.get_planet_by_name(self._parsed_query["planets"][0])
+            # Count search params and switch based on number.
+            p_dp_m_s_count = len(self._parsed_query["planets"]) + len(self._parsed_query["dwarf_planets"]) + len(self._parsed_query["moons"]) + len(self._parsed_query["sun"])
+            qw_count = len(self._parsed_query["question_words"])
+            datp_count = len(self._parsed_query["data_properties"])
+            tmp_planet = self._parsed_query["planets"] + self._parsed_query["dwarf_planets"]
+            
+            print(f"{p_dp_m_s_count}:{datp_count}:{qw_count}")
 
-            print(self._parsed_query)
-        else:
-            return_msg = "No valid query to search, try 'help' for instructions."
+            # No planets, dwarf planets or moons, check for solar system questions.
+            if p_dp_m_s_count == 0 and qw_count >= 1:
+                # Check if asking about number of planets.
+                if self._parsed_query["question_words"] == self._solar_system_alt_words:
+                    self._print_number_planets()
+                
+                
+            # Single planet, dwarf planet, sun check no parameters.
+            elif p_dp_m_s_count == 1 and qw_count == 0 and datp_count == 0:
+                # Print the planet info.
+                self._print_single_full_result(tmp_planet[0])
+                # The Sun.
+                if len(self._parsed_query["sun"]) == 1 and len(tmp_planet) == 0:
+                    self._print_sun_message()
+            
+            # Single planet, dwarf planet check with parameters.
+            elif p_dp_m_s_count == 1 and (datp_count >= 1 or qw_count >= 1):
+                # Test for single data property
+                if len(self._parsed_query["data_properties"]) >= 1:
+                    for tmp_property in self._parsed_query["data_properties"]:
+                        #test for propery words, break after print
+                        if tmp_property.title() == "Everything":
+                            self._print_single_full_result(tmp_planet[0])
+                            break
+                        elif tmp_property.title() in self._mass_direct_alt_words:
+                            self._print_single_mass_result(tmp_planet[0])
+                        
+                    print(self._parsed_query["data_properties"])
+                # Test for single question property
+                if len(self._parsed_query["question_words"]) >= 1:
+                    if "Planets" in self._parsed_query["question_words"]:
+                        if tmp_planet[0] in self._planet_list:
+                            self._print_in_planet_list(tmp_planet[0])
+                        elif tmp_planet[0] in self._dwarf_planet_list:
+                            self._print_in_dwarf_planet_list(tmp_planet[0])
+                        else:
+                            self._print_not_in_either_list(tmp_planet[0])
+                    print(self._parsed_query["question_words"])        
+  
         return return_msg
     
     def __str__(self):
