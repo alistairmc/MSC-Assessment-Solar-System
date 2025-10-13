@@ -1,21 +1,32 @@
 import re
 
 class QueryParser:
-    """
-    A class to process a string and create query parameters.
+    """Parse natural-language-like queries for solar system lookups.
 
-    ...
+    Maintains internal lists of known entities (planets, dwarf planets, moons,
+    and the Sun) as well as supported data properties and command/"UI" words.
 
     Attributes
-    ----------
-    the_query : str
-        Query to process.
-
-    Methods
-    -------
+    - _query (str): The raw input query.
+    - _query_list (list[str]): Tokenized, cleaned words from the query.
+    - _query_solar_system (SolarSystem): Backing data source.
+    - _moon_list (list[str]): Known moon names.
+    - _planet_list (list[str]): Known planet names.
+    - _dwarf_planet_list (list[str]): Known dwarf planet names.
+    - _sun (list[str]): Contains "Sun" for matching.
+    - _data_properties (list[str]): Supported property keywords.
+    - _question_words (list[str]): Supported question words.
+    - _ui_words (list[str]): UI commands like Help/Exit.
+    - _parsed_query (dict): Structured representation of the last parse.
+    - _help_text (str): Short help message.
     """   
 
     def __init__(self, solar_system):
+        """Create a QueryParser.
+
+        Args:
+            solar_system (SolarSystem): Data provider for names and lookups.
+        """
         self._query = ""
         self._query_list = []
         self._query_solar_system = solar_system
@@ -38,6 +49,14 @@ class QueryParser:
         self._help_text = "To use this system type a query about a planet, use Exit to quit the application or help for this message."
         
     def __get_items_from_list(self, the_list):
+        """Return matched items from the given list based on current query words.
+
+        Args:
+            the_list (list[str]): Candidate words to check against.
+
+        Returns:
+            list[str]: Items from `the_list` present in the query (case-insensitive match by title-case).
+        """
         item_list = []
         for item in self._query_list:
             # Check if word is in the list.
@@ -46,21 +65,43 @@ class QueryParser:
         return item_list
     
     def __clean_string(self, the_string):
-        """ Clean string remove all non alpha numeric characters except space, minus and underscore. """
+        """Clean a string, preserving alphanumerics, spaces, hyphens and underscores.
+
+        Args:
+            the_string (str): Input text to sanitize.
+
+        Returns:
+            str: Cleaned text.
+        """
         return re.sub(r'[^a-zA-Z0-9 _-]', '', the_string) # modified from https://flexiple.com/python/remove-non-alphanumeric-characters-python
     
     def set_query(self, new_query):
+        """Set the raw query and compute the token list.
+
+        Args:
+            new_query (str): Raw user input.
+
+        Returns:
+            str: The stored raw query.
+        """
         self._query = new_query
         self._query_list = self.__clean_string(new_query).split()
         return self._query
 
     def get_qery(self):
+        """Return the current raw query string."""
         return self._query
 
     def get_parsed_query(self):
+        """Return the most recently parsed query structure."""
         return self._parsed_query
     
     def parse_query(self):
+        """Parse the current query into structured buckets.
+
+        Returns:
+            dict: Structure containing status, entities, properties, question words and UI words.
+        """
         tmp_status = False
         # Count lists if all empty not a valid query set status to False.
         tmp_valid_test = self.__get_items_from_list(self._planet_list) + self.__get_items_from_list(self._dwarf_planet_list) + self.__get_items_from_list(self._moon_list) + self.__get_items_from_list(
@@ -80,6 +121,11 @@ class QueryParser:
         return self._parsed_query
 
     def process_query(self):
+        """Produce a response for the current parsed query.
+
+        Returns:
+            str | Planet: Help text, exit signal, error text, or a `Planet` on direct single-planet queries.
+        """
         if self._parsed_query["status"]:
             return_msg = f"Query: {self._query}"
             
@@ -101,5 +147,6 @@ class QueryParser:
         return return_msg
     
     def __str__(self):
+        """Return a short string representation of the query state."""
         return f"Query: {self._query}"
 

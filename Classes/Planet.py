@@ -1,28 +1,27 @@
 class Planet:
-    """
-    A class to represent a planet or dwarf planet.
-
-    ...
+    """Represent a planet or dwarf planet in the solar system.
 
     Attributes
-    ----------
-    name : str
-        Planet name.
-    ptyp : str
-        Planet type Dwarf Planet / Planet.
-    description : string
-        Planet description.
-    mass : float
-        Planet mass ( mass  )
-    distanceFromSun : float
-        Planet Distance from sun in billion km.
-    moons : list[strings]
-        A list containing the names of the moons as strings.
-        
-    Methods
-    -------
+    - name (str): Planet name.
+    - description (str): Short description of the body.
+    - mass (float): Mass value in 10^24 kg units.
+    - mass_unit (str): Unit label for mass.
+    - distanceFromSun (float): Distance from the Sun in billion km.
+    - distanceFromSun_unit (str): Unit label for distance.
+    - moons (list[str]): Names of moons.
+    - ptyp (str | list[str]): Body type, e.g. "planet" or "dwarf planet".
     """
-    def __init__(self, name, description, mass, distanceFromSun, moons, ptyp = []):
+    def __init__(self, name, description, mass, distanceFromSun, moons, ptyp = None):
+        """Initialize a Planet instance.
+
+        Args:
+            name (str): Name of the body.
+            description (str): Short textual description.
+            mass (float): Mass value expressed in 10^24 kg.
+            distanceFromSun (float): Distance from the Sun in billion km.
+            moons (list[str]): List of moon names.
+            ptyp (str | list[str]): Body type label(s).
+        """
         self.name = name
         self.description = description
         self.mass = mass
@@ -30,20 +29,41 @@ class Planet:
         self.distanceFromSun = distanceFromSun
         self.distanceFromSun_unit = "billion km"
         self.moons = moons
-        self.ptyp = ptyp
+        self.ptyp = ptyp if ptyp is not None else []
     
     def get_number_of_moons(self):
+        """Return the number of moons for this body.
+
+        Returns:
+            int: Count of moons.
+        """
         return len(self.moons)
     
     def get_formated_mass(self):
+        """Return a human-readable mass string with units.
+
+        Returns:
+            str: Mass string, e.g. "5.97 x 10 to the power of 24 kg".
+        """
         return f"{self.mass} {self.mass_unit}"
     
     def get_formated_distance_from_sun(self):
+        """Return a human-readable distance-from-Sun string with units.
+
+        Returns:
+            str: Distance string in billion km.
+        """
         return f"{self.distanceFromSun} {self.distanceFromSun_unit}"
     
     def get_formated_moons(self):
+        """Return a comma-separated list of moon names.
+
+        Returns:
+            str: Comma-separated moon names; empty string if none.
+        """
         return ','.join(self.moons)
     
     def __str__(self):
+        """Return a concise string representation of the planet/dwarf planet."""
         return f"Name: {self.name}, Type:{self.ptyp}, Number of moons: {self.get_number_of_moons()}, Description: {self.description}"
 

@@ -1,4 +1,8 @@
-"""Application to display information on our solar systems planets and dwarf planets."""
+"""Application to display information on solar system planets and dwarf planets.
+
+Provides a text-mode prompt for natural-language-like queries or a simple GUI
+canvas display. Data is loaded from JSON files located in `data/`.
+"""
 import sys
 from tkinter import *
 from Functions.importJsonData import *
@@ -11,7 +15,11 @@ text_mode = "text-mode"
 gui_mode = "gui-mode"
   
 def main(display_mode):
-    """Main application entry point"""
+    """Run the Solar System application.
+
+    Args:
+        display_mode (str): Either `text-mode` or `gui-mode`.
+    """
     
     # Load the data from json into dictionaries.
     planet_data = importJsonData("data/planets.json")
@@ -64,7 +72,7 @@ if __name__ == "__main__":
     input_mode = text_mode
     # Check for display mode as a param.
     if len(sys.argv) > 1:
-        input_param = sys.argv[1:]
+        input_param = sys.argv[1]
         # Check input is valid
         if input_param == text_mode or input_param == gui_mode:
             input_mode = input_param
