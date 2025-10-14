@@ -1,3 +1,10 @@
+"""Parsing utilities for natural-language-like queries about the solar system.
+
+The `QueryParser` class converts a free-text query into structured buckets like
+planet names, dwarf planets, moons, question words, data properties, and simple
+UI commands, and then produces appropriate console output using a provided
+`SolarSystem` data source.
+"""
 import re
 
 class QueryParser:
@@ -34,13 +41,12 @@ class QueryParser:
         self._planet_list = solar_system.get_list_of_planet_names()
         self._dwarf_planet_list = solar_system.get_list_of_dwarf_planet_names()
         self._sun = ["Sun", "sun"]
-        self._mass_direct_alt_words = ["Big", "Small", "Massive", "Mass", "big", "small", "massive", "mass"]
-        self._mass_compare_alt_words = ["Larger", "Smaller", "Bigger", "larger", "smaller", "bigger"]
+        self._mass_direct_alt_words = ["Big", "Small", "Massive", "Mass", "big", "small", "massive", "mass", "Size", "size"]
         self._moons_direct_alt_words = ["Many", "Moon", "Moons", "Most", "least","many", "moon", "moons", "most", "least"]
         self._solar_system_alt_words = ["Planets", "planets"]
         self._sun_alt_words = ["Close", "Far", "Distance", "close", "far", "distance"]
-        self._data_properties = ["Everything", "Moons", "All","everything", "moons", "all"] + self._mass_direct_alt_words
-        self._question_words = ["Which", "Planet", "Dwarf", "which", "planet", "dwarf"] + self._mass_compare_alt_words + self._moons_direct_alt_words + self._solar_system_alt_words + self._sun_alt_words
+        self._data_properties = ["Everything", "Moons", "All", "everything", "moons", "all"] + self._mass_direct_alt_words
+        self._question_words = ["Which", "Planet", "Dwarf", "which", "planet", "dwarf"] + self._moons_direct_alt_words + self._solar_system_alt_words + self._sun_alt_words
         self._ui_words = ["Help", "Exit", "Quit", "help", "exit", "quit"]
         self._parsed_query = {
                     "status": True,
@@ -130,6 +136,14 @@ class QueryParser:
         return self._parsed_query
 
     def _print_single_full_result(self, search_planet):
+        """Print the full information for a single body by name.
+
+        Args:
+            search_planet (str | None): Name of the body to print.
+
+        Returns:
+            bool: True if a body was found and printed; otherwise False.
+        """
         if not search_planet:
             return False
         # Search planets
@@ -140,6 +154,14 @@ class QueryParser:
         return True
     
     def _print_single_mass_result(self, search_planet):
+        """Print only the mass information for a single body by name.
+
+        Args:
+            search_planet (str | None): Name of the body to print.
+
+        Returns:
+            bool: True if a body was found and printed; otherwise False.
+        """
         if not search_planet:
             return False
         # Search planets
@@ -150,6 +172,14 @@ class QueryParser:
         return True
 
     def _print_single_distance_from_sun_result(self, search_planet):
+        """Print only the distance-from-Sun for a single body by name.
+
+        Args:
+            search_planet (str | None): Name of the body to print.
+
+        Returns:
+            bool: True if a body was found and printed; otherwise False.
+        """
         if not search_planet:
             return False
         # Search planets
@@ -160,30 +190,55 @@ class QueryParser:
         return True
 
     def _print_sun_message(self):
+        """Print a hint when the query refers to the Sun without specifics."""
         print("I have no specific information on the Sun, you can ask questions like 'How far is pluto from the sun?',")
     
     def _print_number_planets(self):
+        """Print the counts of planets and dwarf planets in the system."""
         print(f"There are {self._query_solar_system.get_number_of_planets()} planets and {self._query_solar_system.get_number_of_dwarf_planets()} dwarf planets") 
     
     def _print_in_planet_list(self, the_planet):
+        """Print whether `the_planet` is in the planet list.
+
+        Returns:
+            bool: False if `the_planet` is falsy, otherwise True after printing.
+        """
         if not the_planet:
             return False
         print(f"{the_planet} is in the list of planets.")
         return True
         
     def _print_in_dwarf_planet_list(self, the_planet):
+        """Print whether `the_planet` is in the dwarf planet list.
+
+        Returns:
+            bool: False if `the_planet` is falsy, otherwise True after printing.
+        """
         if not the_planet:
             return False
         print(f"{the_planet} is in the list of dwarf planets.")
         return True
         
     def _print_not_in_either_list(self, the_planet):
+        """Print that `the_planet` is not in either planet or dwarf list.
+
+        Returns:
+            bool: False if `the_planet` is falsy, otherwise True after printing.
+        """
         if not the_planet:
             return False
         print(f"{the_planet} is not in the list of planets or dwarf planets.")
         return True
     
     def _print_single_moons_result(self, search_planet):
+        """Print the moon count and names for a single body by name.
+
+        Args:
+            search_planet (str | None): Name of the body to print.
+
+        Returns:
+            bool: True if a body was found and printed; otherwise False.
+        """
         if not search_planet:
             return False
         # Search result
@@ -194,27 +249,32 @@ class QueryParser:
         return True
         
     def _process_ui_commands(self):
+        """Interpret UI words like Help/Exit/Quit and return a command dict.
+
+        Returns:
+            dict | None: Command dict if a UI word is found, or None.
+        """
         # check for ui commands and return dictionary
         tmp_return_item = self.default_return_item
         for ui_word in self._parsed_query["ui_words"]:
-                match ui_word.lower():
-                    case "help":
-                        tmp_return_item = {
-                            "ui_command": "help",
-                            "msg": "To use this system type a query about a planet, use Exit to quit the application or help for this message."
-                        }
-                    case "exit":
-                        tmp_return_item = {
-                            "ui_command": "exit",
-                            "msg": "Thanks for using this application, Goodbye!"
-                        }
-                    case "quit":
-                        tmp_return_item = {
-                            "ui_command": "exit",
-                            "msg": "Thanks for using this application, Goodbye!"
-                        }
-                    case _:
-                        tmp_return_item = None
+            match ui_word.lower():
+                case "help":
+                    tmp_return_item = {
+                        "ui_command": "help",
+                        "msg": "To use this system type a query about a planet, use Exit to quit the application or help for this message."
+                    }
+                case "exit":
+                    tmp_return_item = {
+                        "ui_command": "exit",
+                        "msg": "Thanks for using this application, Goodbye!"
+                    }
+                case "quit":
+                    tmp_return_item = {
+                        "ui_command": "exit",
+                        "msg": "Thanks for using this application, Goodbye!"
+                    }
+                case _:
+                    tmp_return_item = None
                         
         return tmp_return_item
     
@@ -325,6 +385,14 @@ class QueryParser:
                                     "msg": f"_print_not_in_either_list({tmp_planet[0]})"
                                 }
                             self._print_not_in_either_list(tmp_planet[0])
+            
+            # More than one planet or dwarf planet exit with warning.
+            elif p_dp_m_s_count >= 2 :
+                return_item = {
+                            "ui_command": "no_result", 
+                            "msg": f"You have entered {p_dp_m_s_count} planets, only 1 planet or dwarf planet can be processed in a single query."
+                        }
+            
         else:
             ui_return = self._process_ui_commands()
             # If valid set return_item

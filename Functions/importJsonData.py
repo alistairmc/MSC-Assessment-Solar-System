@@ -1,21 +1,25 @@
-"""Load data from json file at supplied path"""
+"""Utility to load JSON data from a provided filesystem path.
+
+Exposes a single function `importJsonData` returning a dictionary parsed from
+the given JSON file. Errors are printed and an empty dictionary is returned on
+failure.
+"""
 import json
 
 def importJsonData(file_path) -> dict:
-    """
-    Load data from json file at supplied path
-    
-        Parameters:
-            file_path (string): path of json file
+    """Load and parse a JSON file from `file_path`.
 
-        Returns:
-            (dictionary) representation of the json data
+    Args:
+        file_path (str): Path to a JSON file on disk.
+
+    Returns:
+        dict: Parsed JSON data; empty dict if reading or parsing fails.
     """
     planet_data = {}
     try:
-        with open(file_path) as file__data: # https://www.w3schools.com/python/python_file_open.asp
+        with open(file_path, encoding="utf-8") as file__data: # https://www.w3schools.com/python/python_file_open.asp
             planet_data = json.load(file__data) # json load from https://docs.python.org/3/library/json.html
-    except Exception as error:
+    except (OSError, json.JSONDecodeError) as error:
         print(error)
     
     return planet_data

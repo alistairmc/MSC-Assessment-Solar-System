@@ -1,3 +1,4 @@
+"""Core container for `Planet` and dwarf planet objects and name utilities."""
 from Classes.Planet import Planet
 
 class SolarSystem:
@@ -65,7 +66,7 @@ class SolarSystem:
         """Return the 'Dwarf Planet' with a matching name, if present.
 
         Args:
-            planet_name (str): Name to search for.
+            dwarf_planet_name (str): Name to search for.
 
         Returns:
             Dwarf Planet | None: Matched dwarf planet or None if not found.
@@ -81,7 +82,7 @@ class SolarSystem:
         """Return the 'Planet' or 'Dwarf Planet' with a matching name, if present.
 
         Args:
-            planet_name (str): Name to search for.
+            any_type_planet_name (str): Name to search for.
 
         Returns:
             Planet | None: Matched planet or dwarf planet or None if not found.
@@ -128,5 +129,5 @@ class SolarSystem:
     
     def __str__(self):
         """Return a concise description of the solar system contents."""
-        return f"Name: {self.name}, Planets: {self.number_of_planets()}, Dwarf Planets: {self.number_of_dwarf_planets()}"
+        return f"Name: {self.name}, Planets: {self.get_number_of_planets()}, Dwarf Planets: {self.get_number_of_dwarf_planets()}"
     

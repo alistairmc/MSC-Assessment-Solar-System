@@ -1,3 +1,4 @@
+"""UI helpers for drawing simple solar system shapes on a Tk canvas."""
 # inspired by https://tkdocs.com/tutorial/canvas.html
 from tkinter import Canvas
 

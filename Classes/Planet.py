@@ -1,3 +1,8 @@
+"""Domain model for planetary bodies used throughout the application.
+
+Defines the `Planet` class and simple helpers to present key properties in a
+human-readable format for text-mode output.
+"""
 class Planet:
     """Represent a planet or dwarf planet in the solar system.
 
@@ -65,6 +70,10 @@ class Planet:
         return ', '.join(self.moons)
     
     def print_text_mode(self):
+        """Print all key properties in a compact, human-readable form.
+
+        Intended for CLI-style output; does not return a value.
+        """
         print(f"Name: {self.name}")
         print(f"Type: {self.ptyp.title()}")
         print(f"Mass: {self.get_formated_mass()}")
@@ -73,14 +82,27 @@ class Planet:
         print(f"Description: {self.description}")
     
     def print_mass_text_mode(self):
+        """Print only the body's name and mass with units.
+
+        Intended for CLI-style output; does not return a value.
+        """
         print(f"Name: {self.name}")
         print(f"Mass: {self.get_formated_mass()}")
     
     def print_distance_from_sun_text_mode(self):
+        """Print only the body's name and distance from the Sun with units.
+
+        Intended for CLI-style output; does not return a value.
+        """
         print(f"Name: {self.name}")
         print(f"Distance from the Sun: {self.get_formated_distance_from_sun()}")
     
     def print_number_of_moons_with_name_list_text_mode(self):
+        """Print the number of moons and, if present, their names.
+
+        Produces grammatically correct output for zero, one, or multiple moons.
+        Intended for CLI-style output; does not return a value.
+        """
         num_moons = self.get_number_of_moons()
         if num_moons == 1:
             print(f"{self.name} has {num_moons} moon, named {self.get_formated_moons()}.")
