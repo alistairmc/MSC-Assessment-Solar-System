@@ -75,7 +75,20 @@ class Planet:
     def print_mass_text_mode(self):
         print(f"Name: {self.name}")
         print(f"Mass: {self.get_formated_mass()}")
-        
+    
+    def _print_distance_from_sun_text_mode(self):
+        print(f"Name: {self.name}")
+        print(f"Distance from the Sun: {self.get_formated_distance_from_sun()}")
+    
+    def _print_number_of_moons_with_name_list_text_mode(self):
+        num_moons = self.get_number_of_moons()
+        if num_moons == 1:
+            print(f"{self.name} has {num_moons} moon, named {self.get_formated_moons()}.")
+        elif num_moons >= 2:
+            print(f"{self.name} has {num_moons} moons, their names are {self.get_formated_moons()}.")
+        else:
+            print(f"{self.name} has no moons.")
+    
     def __str__(self):
         """Return a concise string representation of the planet/dwarf planet."""
         return f"Name: {self.name}, Type:{self.ptyp}, Number of moons: {self.get_number_of_moons()}, Description: {self.description}"

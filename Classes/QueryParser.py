@@ -51,7 +51,11 @@ class QueryParser:
                     "data_properties": [],
                     "question_words": []
                 }
-
+        self.default_return_item = {
+                            "ui_command": "no_result",
+                            "msg": "No valid query to search, try 'help' for instructions.",
+                        }
+        
     def __get_items_from_list(self, the_list):
         """Return matched items from the given list based on current query words.
 
@@ -125,6 +129,8 @@ class QueryParser:
         return self._parsed_query
 
     def _print_single_full_result(self, search_planet):
+        if not search_planet:
+            return False
         # Search planets
         search_result = self._query_solar_system.get_any_planet_type_by_name(search_planet)
         if not search_result:
@@ -133,6 +139,8 @@ class QueryParser:
         return True
     
     def _print_single_mass_result(self, search_planet):
+        if not search_planet:
+            return False
         # Search planets
         search_result = self._query_solar_system.get_any_planet_type_by_name(search_planet)
         if not search_result:
@@ -140,67 +148,86 @@ class QueryParser:
         search_result.print_mass_text_mode()
         return True
 
+    def _print_single_distance_from_sun_result(self, search_planet):
+        if not search_planet:
+            return False
+        # Search planets
+        search_result = self._query_solar_system.get_any_planet_type_by_name(search_planet)
+        if not search_result:
+            return False
+        search_result._print_distance_from_sun_text_mode()
+        return True
+
     def _print_sun_message(self):
         print("I have no specific information on the Sun, you can ask questions like 'How far is pluto from the sun?',")
-        
+    
     def _print_number_planets(self):
         print(f"There are {self._query_solar_system.get_number_of_planets()} planets and {self._query_solar_system.get_number_of_dwarf_planets()} dwarf planets") 
     
     def _print_in_planet_list(self, the_planet):
+        if not the_planet:
+            return False
         print(f"{the_planet} is in the list of planets.")
+        return True
         
     def _print_in_dwarf_planet_list(self, the_planet):
+        if not the_planet:
+            return False
         print(f"{the_planet} is in the list of dwarf planets.")
+        return True
         
     def _print_not_in_either_list(self, the_planet):
+        if not the_planet:
+            return False
         print(f"{the_planet} is not in the list of planets or dwarf planets.")
+        return True
     
-    def _print_moons_result(self, search_planet):
+    def _print_single_moons_result(self, search_planet):
+        if not search_planet:
+            return False
         # Search result
         search_result = self._query_solar_system.get_any_planet_type_by_name(search_planet)
-        num_moons = search_result.get_number_of_moons()
-        if num_moons == 1:
-            print(f"{search_result.name} has {num_moons} moon, named {search_result.get_formated_moons()}.")
-        elif num_moons >= 2:
-            print(f"{search_result.name} has {num_moons} moons, their names are {search_result.get_formated_moons()}.")
-        else:
-            print(f"{search_result.name} has no moons.")
+        if not search_result:
+            return False
+        search_result._print_number_of_moons_with_name_list_text_mode()
+        return True
         
     def _process_ui_commands(self):
         # check for ui commands and return dictionary
+        tmp_return_item = self.default_return_item
         for ui_word in self._parsed_query["ui_words"]:
                 match ui_word.lower():
                     case "help":
-                        return_item = {
+                        tmp_return_item = {
                             "ui_command": "help",
                             "msg": "To use this system type a query about a planet, use Exit to quit the application or help for this message."
                         }
                     case "exit":
-                        return_item = {
+                        tmp_return_item = {
                             "ui_command": "exit",
                             "msg": "Thanks for using this application, Goodbye!"
                         }
                     case "quit":
-                        return_item = {
+                        tmp_return_item = {
                             "ui_command": "exit",
                             "msg": "Thanks for using this application, Goodbye!"
                         }
                     case _:
-                        return_item = None
+                        tmp_return_item = None
                         
-        return return_item
+        return tmp_return_item
     
     def process_query(self):
         """Produce a response for the current parsed query.
 
         Returns:
-            str | Planet: Help text, exit signal, error text, or a 'Planet' on direct single-planet queries.
+            dict {
+                "ui_command": "",
+                "msg": "",
+                }
         """
         ui_command = len(self._parsed_query["ui_words"])
-        return_item = {
-                "ui_command": "no_result",
-                "msg": "No valid query to search, try 'help' for instructions.",
-            }
+        return_item = self.default_return_item
         if self._parsed_query["status"] and ui_command == 0:
             # Count search params and switch based on number.
             p_dp_m_s_count = len(self._parsed_query["planets"]) + len(self._parsed_query["dwarf_planets"]) + len(self._parsed_query["moons"]) + len(self._parsed_query["sun"])
@@ -219,7 +246,23 @@ class QueryParser:
                             "msg": "_print_number_planets()"
                         }
                     self._print_number_planets()
-                
+            
+            # The Sun.
+            elif len(self._parsed_query["sun"]) == 1 and len(tmp_planet) == 0:
+                return_item = {
+                        "ui_command": "result", 
+                        "msg": "_print_sun_message()"
+                    }
+                self._print_sun_message()
+            
+            # Distance from The Sun.
+            elif len(self._parsed_query["sun"]) == 1 and len(tmp_planet) == 1:
+                return_item = {
+                        "ui_command": "result", 
+                        "msg": "_print_single_distance_from_sun_result({tmp_planet[0]})"
+                    }
+                self._print_single_distance_from_sun_result(tmp_planet[0])
+            
             # Single planet, dwarf planet, sun check no parameters.
             elif p_dp_m_s_count == 1 and qw_count == 0 and datp_count == 0:
                 # Print the planet info.
@@ -228,13 +271,6 @@ class QueryParser:
                             "msg": f"_print_single_full_result({tmp_planet[0]})"
                         }
                 self._print_single_full_result(tmp_planet[0])
-                # The Sun.
-                if len(self._parsed_query["sun"]) == 1 and len(tmp_planet) == 0:
-                    return_item = {
-                            "ui_command": "result", 
-                            "msg": "_print_sun_message()"
-                        }
-                    self._print_sun_message()
 
             # Single planet, dwarf planet check with parameters.
             elif p_dp_m_s_count == 1 and (datp_count >= 1 or qw_count >= 1):
@@ -261,9 +297,9 @@ class QueryParser:
                         elif tmp_property in self._moons_direct_alt_words:
                             return_item = {
                                     "ui_command": "result", 
-                                    "msg": f"_print_moons_result({tmp_planet[0]})"
+                                    "msg": f"_print_single_moons_result({tmp_planet[0]})"
                                 }
-                            self._print_moons_result(tmp_planet[0])
+                            self._print_single_moons_result(tmp_planet[0])
                             break
    
                 # Test for single question property
