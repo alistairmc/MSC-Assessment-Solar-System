@@ -42,11 +42,14 @@ class QueryParser:
         self._dwarf_planet_list = solar_system.get_list_of_dwarf_planet_names()
         self._sun = ["Sun", "sun"]
         self._mass_direct_alt_words = ["Big", "Small", "Massive", "Mass", "big", "small", "massive", "mass", "Size", "size"]
-        self._moons_direct_alt_words = ["Many", "Moon", "Moons", "Most", "least","many", "moon", "moons", "most", "least"]
-        self._solar_system_alt_words = ["Planets", "planets"]
+        self._planet_direct_alt_words = ["Many", "many", "List", "list"]
+        self._moons_direct_alt_words = ["Moon", "Moons",  "moon", "moons"]
+        self._solar_system_alt_words = ["Planets", "planets", "Planet", "planet"]
+        self._solar_system_mass_large_words = ["Largest", "largest", "Biggest", "biggest"]
+        self._solar_system_mass_small_words = ["Smallest", "smallest", "littlest", "littlest"]
         self._sun_alt_words = ["Close", "Far", "Distance", "close", "far", "distance"]
         self._data_properties = ["Everything", "Moons", "All", "everything", "moons", "all"] + self._mass_direct_alt_words
-        self._question_words = ["Which", "Planet", "Dwarf", "which", "planet", "dwarf"] + self._moons_direct_alt_words + self._solar_system_alt_words + self._sun_alt_words
+        self._question_words = ["Which", "which"] + self._planet_direct_alt_words + self._moons_direct_alt_words + self._solar_system_alt_words + self._solar_system_mass_large_words + self._solar_system_mass_small_words + self._sun_alt_words
         self._ui_words = ["Help", "Exit", "Quit", "help", "exit", "quit"]
         self._parsed_query = {
                     "status": True,
@@ -197,6 +200,24 @@ class QueryParser:
         """Print the counts of planets and dwarf planets in the system."""
         print(f"There are {self._query_solar_system.get_number_of_planets()} planets and {self._query_solar_system.get_number_of_dwarf_planets()} dwarf planets") 
     
+    def _print_largest_planet(self):
+        """Print the largest planet in the system"""
+        largest_planet = self._query_solar_system.get_largest_planet()
+        if not largest_planet:
+            return False
+        else:
+            largest_planet.print_mass_text_mode()
+            return True
+    
+    def _print_smallest_planet(self):
+        """Print the smallest planet in the system"""
+        smallest_planet = self._query_solar_system.get_smallest_planet()
+        if not smallest_planet:
+            return False
+        else:
+            smallest_planet.print_mass_text_mode()
+            return True
+    
     def _print_in_planet_list(self, the_planet):
         """Print whether `the_planet` is in the planet list.
 
@@ -296,19 +317,44 @@ class QueryParser:
             datp_count = len(self._parsed_query["data_properties"])
             tmp_planet = self._parsed_query["planets"] + self._parsed_query["dwarf_planets"]
             
-            print(f"{p_dp_m_s_count}:{datp_count}:{qw_count}")
+            #print(f"{p_dp_m_s_count}:{datp_count}:{qw_count}")
 
             # No planets, dwarf planets or moons, check for solar system questions.
             if p_dp_m_s_count == 0 and qw_count >= 1:
-                # Check if asking about number of planets.
-                for tmp_question_word in self._parsed_query["question_words"]:
-                    if tmp_question_word in self._solar_system_alt_words:
-                        return_item = {
-                                "ui_command": "result", 
-                                "msg": "_print_number_planets()"
-                            }
-                        self._print_number_planets()
-                
+                # Check if asking about size of planet ( Largest / smallest ) or number of planets.
+                tmp_planet_condition = False
+                tmp_mass_condition = ""
+                tmp_num_condition = False
+                for tmp_item in self._parsed_query["question_words"]:
+                    if tmp_item in self._solar_system_alt_words:
+                        tmp_planet_condition = True
+                    if tmp_item in self._solar_system_mass_small_words:
+                        tmp_mass_condition = "small"
+                    if tmp_item in self._solar_system_mass_large_words:
+                        tmp_mass_condition = "large"
+                    if tmp_item in self._planet_direct_alt_words:
+                        tmp_num_condition = True
+                # If Planet and largest no number request.
+                if tmp_planet_condition and tmp_mass_condition == "large" and not tmp_num_condition:
+                    self._print_largest_planet()
+                    return_item = {
+                            "ui_command": "result", 
+                            "msg": "_print_largest_planet()"
+                        }
+                # If Planet and smallest no number request.
+                elif tmp_planet_condition and tmp_mass_condition == "small" and not tmp_num_condition:
+                    self._print_smallest_planet()
+                    return_item = {
+                            "ui_command": "result", 
+                            "msg": "_print_smallest_planet()"
+                        }
+                # If Planet and number request.
+                elif tmp_num_condition and tmp_planet_condition:
+                    self._print_number_planets()
+                    return_item = {
+                            "ui_command": "result", 
+                            "msg": "_print_number_planets()"
+                        }
             # The Sun.
             elif len(self._parsed_query["sun"]) == 1 and len(tmp_planet) == 0:
                 return_item = {

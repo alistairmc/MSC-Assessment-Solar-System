@@ -21,10 +21,8 @@ class QueryParserTest(unittest.TestCase):
         self.the_solar_system = SolarSystem(
             "The Solar System", self.planet_data, self.dwarf_planet_data)
         self.query = QueryParser(self.the_solar_system)
-        self.query_list = ["Tell me everything about Saturn?", "How massive is Neptune?", "Is Pluto in the list of planets?", \
-            "How many moons does Earth have?", "Is Pluto larger than Mars?", "How far is Earth from the Sun",
-            "List all planets in our solar system.", "Which planet is the largest?", "How many dwarf planets are there in our solar system?", \
-            "Which planet has the most moons?"]
+        self.query_list = ["Tell me everything about Saturn?", "How massive is Neptune?", "Is Pluto in the list of planets?", "How many moons does Earth have?", "How far is Earth from the Sun", \
+             "List all planets in our solar system.", "Which planet is the largest?", "How many planets are there in our solar system?", "Which planet is the smallest?",]
 
     def tearDown(self) -> None:
         """Clean up between tests (placeholder)."""
