@@ -37,10 +37,10 @@ class QueryParser:
         self._mass_direct_alt_words = ["Big", "Small", "Massive", "Mass", "big", "small", "massive", "mass"]
         self._mass_compare_alt_words = ["Larger", "Smaller", "Bigger", "larger", "smaller", "bigger"]
         self._moons_direct_alt_words = ["Many", "Moon", "Moons", "Most", "least","many", "moon", "moons", "most", "least"]
-        self._solar_system_alt_words = ["Many", "Planets", "many", "planets"]
+        self._solar_system_alt_words = ["Planets", "planets"]
         self._sun_alt_words = ["Close", "Far", "Distance", "close", "far", "distance"]
         self._data_properties = ["Everything", "Moons", "All","everything", "moons", "all"] + self._mass_direct_alt_words
-        self._question_words = ["Has", "Which", "Planet", "Dwarf", "In", "has", "which", "planet", "dwarf", "in"] + self._mass_compare_alt_words + self._moons_direct_alt_words + self._solar_system_alt_words + self._sun_alt_words
+        self._question_words = ["Which", "Planet", "Dwarf", "which", "planet", "dwarf"] + self._mass_compare_alt_words + self._moons_direct_alt_words + self._solar_system_alt_words + self._sun_alt_words
         self._ui_words = ["Help", "Exit", "Quit", "help", "exit", "quit"]
         self._parsed_query = {
                     "status": True,
@@ -116,6 +116,7 @@ class QueryParser:
             self._sun) + self.__get_items_from_list(self._data_properties) + self.__get_items_from_list(self._question_words) + self.__get_items_from_list(self._ui_words)
         if len(tmp_valid_test) > 0:
             tmp_status = True
+        # Sanitise the query and break into word tokens.
         self._parsed_query = {
                     "status": tmp_status,
                     "planets": self.__get_items_from_list(self._planet_list),
@@ -155,7 +156,7 @@ class QueryParser:
         search_result = self._query_solar_system.get_any_planet_type_by_name(search_planet)
         if not search_result:
             return False
-        search_result._print_distance_from_sun_text_mode()
+        search_result.print_distance_from_sun_text_mode()
         return True
 
     def _print_sun_message(self):
@@ -189,7 +190,7 @@ class QueryParser:
         search_result = self._query_solar_system.get_any_planet_type_by_name(search_planet)
         if not search_result:
             return False
-        search_result._print_number_of_moons_with_name_list_text_mode()
+        search_result.print_number_of_moons_with_name_list_text_mode()
         return True
         
     def _process_ui_commands(self):
@@ -240,13 +241,14 @@ class QueryParser:
             # No planets, dwarf planets or moons, check for solar system questions.
             if p_dp_m_s_count == 0 and qw_count >= 1:
                 # Check if asking about number of planets.
-                if self._parsed_query["question_words"] == self._solar_system_alt_words:
-                    return_item = {
-                            "ui_command": "result", 
-                            "msg": "_print_number_planets()"
-                        }
-                    self._print_number_planets()
-            
+                for tmp_question_word in self._parsed_query["question_words"]:
+                    if tmp_question_word in self._solar_system_alt_words:
+                        return_item = {
+                                "ui_command": "result", 
+                                "msg": "_print_number_planets()"
+                            }
+                        self._print_number_planets()
+                
             # The Sun.
             elif len(self._parsed_query["sun"]) == 1 and len(tmp_planet) == 0:
                 return_item = {

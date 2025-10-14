@@ -24,24 +24,45 @@ class QueryParserTest(unittest.TestCase):
         self.query_list = ["Tell me everything about Saturn?", "How massive is Neptune?", "Is Pluto in the list of planets?", \
             "How many moons does Earth have?", "Is Pluto larger than Mars?", "How far is Earth from the Sun",
             "List all planets in our solar system.", "Which planet is the largest?", "How many dwarf planets are there in our solar system?", \
-            "Which planet has the most moons?", "help", "quit"]
+            "Which planet has the most moons?"]
 
     def tearDown(self) -> None:
         """Clean up between tests (placeholder)."""
         # No resources to clean up currently
         return None
-
+    
     def test_setQuery(self):
         """set_query should echo the input raw query string."""
-        for item in self.query_list:
+        for item in self.query_list:  
             self.assertEqual(self.query.set_query(item), item)
+            parsed = self.query.parse_query()
 
     def test_parse_query(self):
         """parse_query should return a dict and not raise errors."""
         for item in self.query_list:
             self.query.set_query(item)
             result = self.query.parse_query()
-            self.assertIsInstance(result, dict)
+            self.assertIsInstance(result, dict)        
+    
+    def test_process_query_all_questions(self):
+        """Loop questions and test results are returned"""
+        for item in self.query_list: 
+            self.query.set_query(item)
+            parsed = self.query.parse_query()
+            result = self.query.process_query()
+            if result["ui_command"] == "no_result":
+                print(f"Failed: {item}")
+                self.assertEqual(result["ui_command"], "result")
+            else:
+                self.assertEqual(result["ui_command"], "result")
+    
+    def test_process_query_no_result(self):
+        """Fail result test no_result is returned"""
+        for item in self.query_list: 
+            self.query.set_query("Some random question that won't work")
+            parsed = self.query.parse_query()
+            result = self.query.process_query()
+            self.assertEqual(result["ui_command"], "no_result")        
 
     def test_help_returns_message(self):
         """process_query should return a help message when 'help' is parsed."""
@@ -91,7 +112,6 @@ class QueryParserTest(unittest.TestCase):
         self.query.parse_query()
         result = self.query.process_query()
         self.assertEqual(result["ui_command"], "result")
-
-
+        
 if __name__ == '__main__':
     unittest.main()

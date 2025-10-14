@@ -48,6 +48,8 @@ def main(display_mode):
                     exit_state = True
                 case "help":
                     print(search_result["msg"])
+                case "no_result":
+                    print(search_result["msg"])
                 
             
     elif display_mode == gui_mode:

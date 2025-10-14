@@ -76,11 +76,11 @@ class Planet:
         print(f"Name: {self.name}")
         print(f"Mass: {self.get_formated_mass()}")
     
-    def _print_distance_from_sun_text_mode(self):
+    def print_distance_from_sun_text_mode(self):
         print(f"Name: {self.name}")
         print(f"Distance from the Sun: {self.get_formated_distance_from_sun()}")
     
-    def _print_number_of_moons_with_name_list_text_mode(self):
+    def print_number_of_moons_with_name_list_text_mode(self):
         num_moons = self.get_number_of_moons()
         if num_moons == 1:
             print(f"{self.name} has {num_moons} moon, named {self.get_formated_moons()}.")
