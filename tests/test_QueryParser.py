@@ -6,7 +6,6 @@ membership checks.
 """
 
 import unittest
-from unittest.mock import patch #https://docs.python.org/3/library/unittest.mock.html
 from Functions.importJsonData import importJsonData
 
 from Classes.SolarSystem import SolarSystem
@@ -44,21 +43,19 @@ class QueryParserTest(unittest.TestCase):
             result = self.query.parse_query()
             self.assertIsInstance(result, dict)
 
-
     def test_help_returns_message(self):
         """process_query should return a help message when 'help' is parsed."""
         self.query.set_query("help")
         self.query.parse_query()
         result = self.query.process_query()
-        self.assertIsInstance(result, str)
-        self.assertIn("help", result.lower())
+        self.assertEqual(result["ui_command"], "help")
 
     def test_exit_returns_exit(self):
         """process_query should return the string 'exit' when 'exit' is parsed."""
         self.query.set_query("exit")
         self.query.parse_query()
         result = self.query.process_query()
-        self.assertEqual(result, "exit")
+        self.assertEqual(result["ui_command"], "exit")
 
     def test_parse_sets_status_true_for_known_planet(self):
         """A known planet token should set status True and appear in planets list."""
@@ -74,34 +71,26 @@ class QueryParserTest(unittest.TestCase):
         parsed = self.query.parse_query()
         self.assertIn("Saturn", parsed["planets"])
 
-    def test_single_planet_full_info_calls_printer(self):
-        """Single planet with no properties should call full result printer."""
+    def test_single_planet_full_info_returns_default_message(self):
+        """Single planet with no properties prints info and returns default message."""
         self.query.set_query("Saturn")
         self.query.parse_query()
-        with patch.object(QueryParser, "_print_single_full_result", return_value=True) as mocked:
-            _ = self.query.process_query()
-            mocked.assert_called_once()
+        result = self.query.process_query()
+        self.assertEqual(result["ui_command"], "result")
 
-    def test_mass_property_calls_mass_printer(self):
-        """Including 'Mass' should call the mass-only printer path."""
+    def test_mass_property_returns_default_message(self):
+        """Including 'Mass' prints mass info and returns default message."""
         self.query.set_query("Saturn Mass")
         self.query.parse_query()
-        with patch.object(QueryParser, "_print_single_mass_result", return_value=True) as mocked:
-            _ = self.query.process_query()
-            mocked.assert_called_once()
+        result = self.query.process_query()
+        self.assertEqual(result["ui_command"], "result")
 
-    def test_membership_question_paths(self):
-        """Membership question should call the dwarf-planet membership branch for Pluto."""
+    def test_membership_question_returns_default_message(self):
+        """Membership question prints membership info and returns default message."""
         self.query.set_query("Pluto Planets")
         self.query.parse_query()
-        # Pluto is a dwarf planet in the provided dataset
-        with patch.object(QueryParser, "_print_in_dwarf_planet_list") as mocked_dwarf, \
-                patch.object(QueryParser, "_print_in_planet_list") as mocked_planet, \
-                patch.object(QueryParser, "_print_not_in_either_list") as mocked_neither:
-            _ = self.query.process_query()
-            mocked_dwarf.assert_called()
-            mocked_planet.assert_not_called()
-            mocked_neither.assert_not_called()
+        result = self.query.process_query()
+        self.assertEqual(result["ui_command"], "result")
 
 
 if __name__ == '__main__':

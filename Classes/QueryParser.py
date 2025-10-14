@@ -201,10 +201,6 @@ class QueryParser:
                 "ui_command": "no_result",
                 "msg": "No valid query to search, try 'help' for instructions.",
             }
-        return_item_ok = {
-                "ui_command": "result", 
-                "msg": ""
-            }
         if self._parsed_query["status"] and ui_command == 0:
             # Count search params and switch based on number.
             p_dp_m_s_count = len(self._parsed_query["planets"]) + len(self._parsed_query["dwarf_planets"]) + len(self._parsed_query["moons"]) + len(self._parsed_query["sun"])
@@ -218,17 +214,26 @@ class QueryParser:
             if p_dp_m_s_count == 0 and qw_count >= 1:
                 # Check if asking about number of planets.
                 if self._parsed_query["question_words"] == self._solar_system_alt_words:
-                    return_item = return_item_ok
+                    return_item = {
+                            "ui_command": "result", 
+                            "msg": "_print_number_planets()"
+                        }
                     self._print_number_planets()
                 
             # Single planet, dwarf planet, sun check no parameters.
             elif p_dp_m_s_count == 1 and qw_count == 0 and datp_count == 0:
                 # Print the planet info.
-                return_item = return_item_ok
+                return_item = {
+                            "ui_command": "result", 
+                            "msg": f"_print_single_full_result({tmp_planet[0]})"
+                        }
                 self._print_single_full_result(tmp_planet[0])
                 # The Sun.
                 if len(self._parsed_query["sun"]) == 1 and len(tmp_planet) == 0:
-                    return_item = return_item_ok
+                    return_item = {
+                            "ui_command": "result", 
+                            "msg": "_print_sun_message()"
+                        }
                     self._print_sun_message()
 
             # Single planet, dwarf planet check with parameters.
@@ -238,17 +243,26 @@ class QueryParser:
                     for tmp_property in self._parsed_query["data_properties"]:
                         # Test for propery words, break after print 
                         if tmp_property == "Everything":
-                            return_item = return_item_ok
+                            return_item = {
+                                    "ui_command": "result", 
+                                    "msg": f"_print_single_full_result({tmp_planet[0]})"
+                                }
                             self._print_single_full_result(tmp_planet[0])
                             break
                         # Mass check
                         elif tmp_property in self._mass_direct_alt_words:
-                            return_item = return_item_ok
+                            return_item = {
+                                    "ui_command": "result", 
+                                    "msg": f"_print_single_mass_result({tmp_planet[0]})"
+                                }
                             self._print_single_mass_result(tmp_planet[0])
                             break
                         # Moons check
                         elif tmp_property in self._moons_direct_alt_words:
-                            return_item = return_item_ok
+                            return_item = {
+                                    "ui_command": "result", 
+                                    "msg": f"_print_moons_result({tmp_planet[0]})"
+                                }
                             self._print_moons_result(tmp_planet[0])
                             break
    
@@ -256,13 +270,22 @@ class QueryParser:
                 if len(self._parsed_query["question_words"]) >= 1:
                     if "Planets" in self._parsed_query["question_words"]:
                         if tmp_planet[0] in self._planet_list:
-                            return_item = return_item_ok
+                            return_item = {
+                                    "ui_command": "result", 
+                                    "msg": f"_print_in_planet_list({tmp_planet[0]})"
+                                }
                             self._print_in_planet_list(tmp_planet[0])
                         elif tmp_planet[0] in self._dwarf_planet_list:
-                            return_item = return_item_ok
+                            return_item = {
+                                    "ui_command": "result", 
+                                    "msg": f"_print_in_dwarf_planet_list({tmp_planet[0]})"
+                                }
                             self._print_in_dwarf_planet_list(tmp_planet[0])
                         else:
-                            return_item = return_item_ok
+                            return_item = {
+                                    "ui_command": "result", 
+                                    "msg": f"_print_not_in_either_list({tmp_planet[0]})"
+                                }
                             self._print_not_in_either_list(tmp_planet[0])
         else:
             ui_return = self._process_ui_commands()
