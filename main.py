@@ -1,7 +1,7 @@
 """Application to display information on solar system planets and dwarf planets.
 
 Provides a text-mode prompt for natural-language-like queries or a simple GUI
-canvas display. Data is loaded from JSON files located in `data/`.
+canvas display. Data is loaded from JSON files located in 'data/'.
 """
 import sys
 from tkinter import *
@@ -18,7 +18,7 @@ def main(display_mode):
     """Run the Solar System application.
 
     Args:
-        display_mode (str): Either `text-mode` or `gui-mode`.
+        display_mode (str): Either 'text-mode' or 'gui-mode'.
     """
     
     # Load the data from json into dictionaries.

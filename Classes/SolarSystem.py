@@ -9,7 +9,7 @@ class SolarSystem:
     - dwarf_planets (list[Planet]): Loaded list of dwarf planets.
     """
     def __populatePlanets(self, planets, ptyp):
-        """Create `Planet` objects from raw dictionaries.
+        """Create 'Planet' objects from raw dictionaries.
 
         Args:
             planets (list[dict]): Input list of planet dictionaries.
@@ -37,16 +37,16 @@ class SolarSystem:
         self.planets = self.__populatePlanets(planet_data["planets"], "planet")
         self.dwarf_planets = self.__populatePlanets(dwarf_planet_data["dwarfPlanets"], "dwarf planet")
     
-    def number_of_planets(self):
+    def get_number_of_planets(self):
         """Return the number of planets."""
         return len(self.planets)
     
-    def number_of_dwarf_planets(self):
+    def get_number_of_dwarf_planets(self):
         """Return the number of dwarf planets."""
         return len(self.dwarf_planets)
     
     def get_planet_by_name(self, planet_name):
-        """Return the `Planet` with a matching name, if present.
+        """Return the 'Planet' with a matching name, if present.
 
         Args:
             planet_name (str): Name to search for.
@@ -62,7 +62,7 @@ class SolarSystem:
         return return_value
     
     def get_dwarf_planet_by_name(self, dwarf_planet_name):
-        """Return the `Dwarf Planet` with a matching name, if present.
+        """Return the 'Dwarf Planet' with a matching name, if present.
 
         Args:
             planet_name (str): Name to search for.
@@ -75,6 +75,25 @@ class SolarSystem:
             return_value = None
         else:
             return_value = searched_dwarf_planet[0]
+        return return_value
+    
+    def get_any_planet_type_by_name(self, any_type_planet_name):
+        """Return the 'Planet' or 'Dwarf Planet' with a matching name, if present.
+
+        Args:
+            planet_name (str): Name to search for.
+
+        Returns:
+            Planet | None: Matched planet or dwarf planet or None if not found.
+        """
+        searched_any_type_planet = [planet for planet in self.planets if planet.name == any_type_planet_name.title()]
+        if not searched_any_type_planet:
+            searched_any_type_planet = [dwarf_planet for dwarf_planet in self.dwarf_planets if dwarf_planet.name == any_type_planet_name.title()]
+        
+        if not searched_any_type_planet:
+            return_value = None
+        else:
+            return_value = searched_any_type_planet[0]
         return return_value
     
     def get_list_of_planet_names(self):

@@ -2,7 +2,7 @@
 from tkinter import Canvas
 
 class SolarSystemUi(Canvas):
-    """Thin wrapper around `tkinter.Canvas` with convenience drawing helpers."""
+    """Thin wrapper around 'tkinter.Canvas' with convenience drawing helpers."""
     def __init__(self, parent, **kwargs):
         """Initialize the canvas and default drawing styles.
 
@@ -23,8 +23,8 @@ class SolarSystemUi(Canvas):
             y1 (int | float): Start y.
             x2 (int | float): End x.
             y2 (int | float): End y.
-            color (str | None): Line color hex/name; defaults to `_default_color`.
-            l_width (int | float | None): Line width; defaults to `_default_line_width`.
+            color (str | None): Line color hex/name; defaults to '_default_color'.
+            l_width (int | float | None): Line width; defaults to '_default_line_width'.
         """
         if color is None:
             color = self._default_color
@@ -40,9 +40,9 @@ class SolarSystemUi(Canvas):
             y1 (int | float): Bounding box top.
             x2 (int | float): Bounding box right.
             y2 (int | float): Bounding box bottom.
-            color (str | None): Outline color; defaults to `_default_color`.
-            bg_color (str | None): Fill color; defaults to `_default_fill_color`.
-            l_width (int | float | None): Outline width; defaults to `_default_line_width`.
+            color (str | None): Outline color; defaults to '_default_color'.
+            bg_color (str | None): Fill color; defaults to '_default_fill_color'.
+            l_width (int | float | None): Outline width; defaults to '_default_line_width'.
         """
         if color is None:
             color = self._default_color
