@@ -25,7 +25,7 @@ class QueryParserTest(unittest.TestCase):
         for item in self.query_list:
             self.query.set_query(item)
             self.query.parse_query()
-            print(self.query.get_qery())
+            print(self.query.get_query())
             print(self.query.get_parsed_query())
     
 if __name__ == '__main__':

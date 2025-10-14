@@ -93,7 +93,7 @@ class QueryParser:
         self._query_list = self.__clean_string(new_query).split()
         return self._query
 
-    def get_qery(self):
+    def get_query(self):
         """Return the current raw query string."""
         return self._query
 
