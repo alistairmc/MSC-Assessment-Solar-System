@@ -42,8 +42,13 @@ def main(display_mode):
             the_query.set_query(use_input)
             the_query.parse_query()
             search_result = the_query.process_query()
-            if search_result == "exit":
-                exit_state = True
+            match search_result["ui_command"]:
+                case "exit":
+                    print(search_result["msg"])
+                    exit_state = True
+                case "help":
+                    print(search_result["msg"])
+                
             
     elif display_mode == gui_mode:
         print("Running in GUI mode.")
