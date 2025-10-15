@@ -2,6 +2,7 @@
 
 Provides a text-mode prompt for natural-language-like queries or a simple GUI
 canvas display. Data is loaded from JSON files located in 'data/'.
+Comments and docstrings created with the help of AI (Cursor).
 """
 import sys
 from tkinter import *
