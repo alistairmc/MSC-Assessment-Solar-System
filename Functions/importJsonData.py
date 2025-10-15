@@ -3,6 +3,7 @@
 Exposes a single function `importJsonData` returning a dictionary parsed from
 the given JSON file. Errors are printed and an empty dictionary is returned on
 failure.
+Comments and docstrings created with the help of AI (Cursor).
 """
 import json
 

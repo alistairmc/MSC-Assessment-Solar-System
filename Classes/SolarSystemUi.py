@@ -1,4 +1,6 @@
-"""UI helpers for drawing simple solar system shapes on a Tk canvas."""
+"""UI helpers for drawing simple solar system shapes on a Tk canvas.
+Comments and docstrings created with the help of AI (Cursor).
+"""
 # inspired by https://tkdocs.com/tutorial/canvas.html
 from tkinter import Canvas
 

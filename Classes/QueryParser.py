@@ -4,6 +4,7 @@ The `QueryParser` class converts a free-text query into structured lists like
 planet names, dwarf planets, moons, question words, data properties, and simple
 UI commands, and then produces appropriate console output using a provided
 `SolarSystem` data source.
+Comments and docstrings created with the help of AI (Cursor).
 """
 import re
 

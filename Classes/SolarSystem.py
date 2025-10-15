@@ -1,4 +1,6 @@
-"""Core container for `Planet` and dwarf planet objects and name utilities."""
+"""Core container for `Planet` and dwarf planet objects and name utilities.
+Comments and docstrings created with the help of AI (Cursor).
+"""
 from Classes.Planet import Planet
 
 class SolarSystem:

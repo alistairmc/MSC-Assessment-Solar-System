@@ -2,6 +2,7 @@
 
 Defines the `Planet` class and simple helpers to present key properties in a
 human-readable format for text-mode output.
+Comments and docstrings created with the help of AI (Cursor).
 """
 class Planet:
     """Represent a planet or dwarf planet in the solar system.
