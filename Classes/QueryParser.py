@@ -308,13 +308,20 @@ class QueryParser:
                 "msg": "",
                 }
         """
+        
+        # Count search params and switch based on number.
+        p_dp_m_s_count = len(self._parsed_query["planets"]) + len(self._parsed_query["dwarf_planets"]) + len(self._parsed_query["moons"]) + len(self._parsed_query["sun"])
+        qw_count = len(self._parsed_query["question_words"])
+        datp_count = len(self._parsed_query["data_properties"])
         ui_command = len(self._parsed_query["ui_words"])
+        
+        # Setup default return dictionary data.
         return_item = self.default_return_item
-        if self._parsed_query["status"] and ui_command == 0:
-            # Count search params and switch based on number.
-            p_dp_m_s_count = len(self._parsed_query["planets"]) + len(self._parsed_query["dwarf_planets"]) + len(self._parsed_query["moons"]) + len(self._parsed_query["sun"])
-            qw_count = len(self._parsed_query["question_words"])
-            datp_count = len(self._parsed_query["data_properties"])
+        
+        # Main text process condition _parsed_query status is true and we have at least 1 other command.
+        if self._parsed_query["status"] and (p_dp_m_s_count >= 1 or qw_count >= 1 or datp_count >= 1):
+         
+            # Temporary planet list containing all planets and dwarf planets.
             tmp_planet = self._parsed_query["planets"] + self._parsed_query["dwarf_planets"]
             
             #print(f"{p_dp_m_s_count}:{datp_count}:{qw_count}")
@@ -439,7 +446,7 @@ class QueryParser:
                             "msg": f"You have entered {p_dp_m_s_count} planets, only 1 planet or dwarf planet can be processed in a single query."
                         }
             
-        else:
+        elif ui_command >= 1 and p_dp_m_s_count == 0 and qw_count == 0 and datp_count == 0:
             ui_return = self._process_ui_commands()
             # If valid set return_item
             if ui_return:
