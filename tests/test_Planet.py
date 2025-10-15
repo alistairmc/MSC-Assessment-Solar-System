@@ -16,5 +16,14 @@ class PlanetTest(unittest.TestCase):
     def test_get_number_of_moons_dwarf_planet(self):
         self.assertEqual(self.dwarf_planet.get_number_of_moons(), 5)
     
+    def test_get_formated_mass(self):
+        self.assertEqual(self.planet.get_formated_mass(), "0.642 x 10 to the power of 24 kg")
+        
+    def test_get_formated_distance_from_sun(self):
+        self.assertEqual(self.planet.get_formated_distance_from_sun(), "227.9 billion km")
+    
+    def test_get_formated_moons(self):
+        self.assertEqual(self.planet.get_formated_moons(), "Phobos, Deimos")
+        
 if __name__ == '__main__':
     unittest.main()

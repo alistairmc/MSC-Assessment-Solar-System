@@ -15,6 +15,7 @@ class QueryParser:
     and the Sun) as well as supported data properties and command/"UI" words.
 
     Attributes
+    - _display_mode (str): text or gui mode.
     - _query (str): The raw input query.
     - _query_list (list[str]): Tokenized, cleaned words from the query.
     - _query_solar_system (SolarSystem): Backing data source.
@@ -29,12 +30,13 @@ class QueryParser:
     - _help_text (str): Short help message.
     """   
 
-    def __init__(self, solar_system):
+    def __init__(self, solar_system, display_mode):
         """Create a QueryParser.
 
         Args:
             solar_system (SolarSystem): Data provider for names and lookups.
         """
+        self._display_mode = display_mode
         self._query = ""
         self._query_list = []
         self._query_solar_system = solar_system

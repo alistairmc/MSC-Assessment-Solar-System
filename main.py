@@ -30,7 +30,7 @@ def main(display_mode):
     the_solar_system = SolarSystem("The Solar System", planet_data , dwarf_planet_data)
     
     # Create the query parser.
-    the_query = QueryParser(the_solar_system)
+    the_query = QueryParser(the_solar_system, display_mode)
     
     if display_mode == text_mode:
         print("Running in text mode.")
