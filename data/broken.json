@@ -1,0 +1,23 @@
+{
+  "planets": [
+    {
+      "name": "Mercury",
+      "description": "The smallest and innermost planet in our solar system. Mercury has extreme temperature variations, from 427°C during the day to -173°C at night. It has no atmosphere and is heavily cratered, similar to Earth's Moon. Despite being closest to the Sun, it's not the hottest planet due to Venus's thick atmosphere.",
+      "mass": 0.33,
+      "distance_from_sun": 57.9,
+      "diameter_km": 4879.0,
+      "moons": []
+    },
+    {
+      "name": "Venus",
+      "description": "Often called Earth's twin due to similar size and mass, Venus is the hottest planet in our solar system with surface temperatures around 462°C. It has a thick, toxic atmosphere composed mostly of carbon dioxide with clouds of sulfuric acid. Venus rotates backwards (retrograde) and has the longest day of any planet - 243 Earth days.",
+      "mass": 4.87,
+      "distance_from_sun": 108.2,
+      "diameter_km": 12104.0,
+      "moons": []
+    },
+    {
+      "name": "Earth",
+      "description": "Our home planet and the only known world with life. Earth is the third planet from the Sun and the largest of the terrestrial planets. It has a protective atmosphere, liquid water covering 71% of its surface, and a magnetic field that shields it from harmful solar radiation. Earth's unique combination of factors makes it the perfect environment for life as we know it.",
+      "mass": 5.97,
+      "distance_from_sun": 149.6,

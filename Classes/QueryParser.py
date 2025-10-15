@@ -51,7 +51,7 @@ class QueryParser:
         self._solar_system_mass_large_words = ["Largest", "largest", "Biggest", "biggest"]
         self._solar_system_mass_small_words = ["Smallest", "smallest", "littlest", "littlest"]
         self._sun_alt_words = ["Close", "Far", "Distance", "close", "far", "distance"]
-        self._data_properties_everything_words = ["Everything", "All", "everything", "all"]
+        self._data_properties_everything_words = ["List", "list", "Everything", "All", "everything", "all"]
         self._data_properties = ["Moons", "moons"] + self._mass_direct_alt_words + self._data_properties_everything_words
         self._question_words = ["Which", "which"] + self._planet_direct_alt_words + self._moons_direct_alt_words + self._solar_system_alt_words + self._solar_system_mass_large_words + self._solar_system_mass_small_words + self._sun_alt_words
         self._ui_words = ["Help", "Exit", "Quit", "help", "exit", "quit"]
@@ -272,7 +272,16 @@ class QueryParser:
             return False
         search_result.print_number_of_moons_with_name_list_text_mode()
         return True
+    
+    def _print_combined_planet_list(self):
+        """Print list of all planets and dwarf planets.
+
+        Returns:
+            bool: True if a body was found and printed; otherwise False.
+        """
+        print(self._query_solar_system.get_formatted_list_of_all_planet_and_dwarf_planet_names())
         
+    
     def _process_ui_commands(self):
         """Interpret UI words like Help/Exit/Quit and return a command dict.
 
@@ -351,17 +360,21 @@ class QueryParser:
             query_word_smallest = any(q in self._solar_system_mass_small_words for q in question_words) # List comprehension https://www.geeksforgeeks.org/python/python-list-comprehension/
             query_word_largest = any(q in self._solar_system_mass_large_words for q in question_words) # List comprehension https://www.geeksforgeeks.org/python/python-list-comprehension/
             query_word_count = any(q in self._planet_direct_alt_words for q in question_words) # List comprehension https://www.geeksforgeeks.org/python/python-list-comprehension/
-
+            query_word_all_prop = any(q in self._data_properties_everything_words for q in data_properties) # List comprehension https://www.geeksforgeeks.org/python/python-list-comprehension/
+    
             if query_planet_present and query_word_largest and not query_word_count:
                 self._print_largest_planet()
                 return {"q_status": "result", "msg": "_print_largest_planet()"}
             if query_planet_present and query_word_smallest and not query_word_count:
                 self._print_smallest_planet()
                 return {"q_status": "result", "msg": "_print_smallest_planet()"}
-            if query_planet_present and query_word_count:
+            if query_planet_present and query_word_count and not query_word_all_prop:
                 self._print_number_planets()
                 return {"q_status": "result", "msg": "_print_number_planets()"}
-
+            if query_planet_present and query_word_count and query_word_all_prop:
+                self._print_combined_planet_list()
+                return {"q_status": "result", "msg": "_print_combined_planet_list()"}
+            
         # Sun-only mention.
         if len(sun) == 1 and len(query_bodies) == 0:
             self._print_sun_message()

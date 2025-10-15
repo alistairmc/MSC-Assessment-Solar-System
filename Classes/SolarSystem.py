@@ -149,6 +149,10 @@ class SolarSystem:
         all_list.extend(dwarf_planet_list)
         return all_list
 
+    def get_formatted_list_of_all_planet_and_dwarf_planet_names(self):
+        """Return a combined list of all planet and dwarf planet names formatted."""
+        return ', '.join(self.get_list_of_all_planet_and_dwarf_planet_names())
+
     def get_dictonary_of_all_planet_and_dwarf_planet_names_with_mass(self):
         """Return a combined dictionary of all planet and dwarf planet names with mass as a key : value pair."""
         all_dict = {}

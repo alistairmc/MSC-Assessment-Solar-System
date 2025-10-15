@@ -21,7 +21,7 @@ def importJsonData(file_path) -> dict:
         with open(file_path, encoding="utf-8") as file__data: # https://www.w3schools.com/python/python_file_open.asp
             planet_data = json.load(file__data) # json load from https://docs.python.org/3/library/json.html
     except (OSError, json.JSONDecodeError) as error:
-        print(error)
+        return { "error" : error }
     
     return planet_data
 

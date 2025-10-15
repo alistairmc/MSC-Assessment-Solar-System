@@ -7,7 +7,6 @@ membership checks.
 
 import unittest
 from Functions.importJsonData import importJsonData
-
 from Classes.SolarSystem import SolarSystem
 from Classes.QueryParser import QueryParser
 

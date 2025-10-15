@@ -45,6 +45,9 @@ class SolarSystemTest(unittest.TestCase):
     def test_get_list_of_all_planet_and_dwarf_planet_names(self):
         self.assertEqual(self.the_solar_system.get_list_of_all_planet_and_dwarf_planet_names(), ['Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto', 'Ceres', 'Haumea', 'Makemake', 'Eris'])
     
+    def test_get_formatted_list_of_all_planet_and_dwarf_planet_names(self):
+        self.assertEqual(self.the_solar_system.get_formatted_list_of_all_planet_and_dwarf_planet_names(), "Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto, Ceres, Haumea, Makemake, Eris")
+    
     def test_get_smallest_planet(self):
         self.assertEqual(self.the_solar_system.get_smallest_planet().name, "Makemake")
 
