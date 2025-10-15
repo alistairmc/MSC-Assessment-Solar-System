@@ -4,24 +4,24 @@
       "name": "Mercury",
       "description": "The smallest and innermost planet in our solar system. Mercury has extreme temperature variations, from 427°C during the day to -173°C at night. It has no atmosphere and is heavily cratered, similar to Earth's Moon. Despite being closest to the Sun, it's not the hottest planet due to Venus's thick atmosphere.",
       "mass": 0.33,
-      "distanceFromSun": 57.9,
-      "diameterKm": 4879.0,
+      "distance_from_sun": 57.9,
+      "diameter_km": 4879.0,
       "moons": []
     },
     {
       "name": "Venus",
       "description": "Often called Earth's twin due to similar size and mass, Venus is the hottest planet in our solar system with surface temperatures around 462°C. It has a thick, toxic atmosphere composed mostly of carbon dioxide with clouds of sulfuric acid. Venus rotates backwards (retrograde) and has the longest day of any planet - 243 Earth days.",
       "mass": 4.87,
-      "distanceFromSun": 108.2,
-      "diameterKm": 12104.0,
+      "distance_from_sun": 108.2,
+      "diameter_km": 12104.0,
       "moons": []
     },
     {
       "name": "Earth",
       "description": "Our home planet and the only known world with life. Earth is the third planet from the Sun and the largest of the terrestrial planets. It has a protective atmosphere, liquid water covering 71% of its surface, and a magnetic field that shields it from harmful solar radiation. Earth's unique combination of factors makes it the perfect environment for life as we know it.",
       "mass": 5.97,
-      "distanceFromSun": 149.6,
-      "diameterKm": 12742.0,
+      "distance_from_sun": 149.6,
+      "diameter_km": 12742.0,
       "moons": [
         "Moon"
       ]
@@ -30,8 +30,8 @@
       "name": "Mars",
       "description": "The Red Planet, named for its rusty color caused by iron oxide on its surface. Mars is the fourth planet from the Sun and the second smallest planet. It has the largest volcano in the solar system (Olympus Mons) and evidence suggests it once had liquid water. Mars has two small moons, Phobos and Deimos, and is a prime target for future human exploration.",
       "mass": 0.642,
-      "distanceFromSun": 227.9,
-      "diameterKm": 6779.0,
+      "distance_from_sun": 227.9,
+      "diameter_km": 6779.0,
       "moons": [
         "Phobos",
         "Deimos"
@@ -41,8 +41,8 @@
       "name": "Jupiter",
       "description": "The largest planet in our solar system, Jupiter is a gas giant with a mass greater than all other planets combined. It's famous for its Great Red Spot, a massive storm that has been raging for centuries. Jupiter acts as a 'cosmic vacuum cleaner,' protecting inner planets from asteroids and comets with its strong gravitational pull. It has over 80 known moons, including the four large Galilean moons.",
       "mass": 1898.0,
-      "distanceFromSun": 778.6,
-      "diameterKm": 139820.0,
+      "distance_from_sun": 778.6,
+      "diameter_km": 139820.0,
       "moons": [
         "Io",
         "Europa",
@@ -117,8 +117,8 @@
       "name": "Saturn",
       "description": "Famous for its spectacular ring system, Saturn is the second-largest planet and the least dense - it would float in water! Its rings are made of ice and rock particles ranging from dust-sized to house-sized. Saturn has over 80 moons, including Titan, which is larger than Mercury and has a thick atmosphere. The planet's rapid rotation causes it to be flattened at the poles.",
       "mass": 568.0,
-      "distanceFromSun": 1433.5,
-      "diameterKm": 116460.0,
+      "distance_from_sun": 1433.5,
+      "diameter_km": 116460.0,
       "moons": [
         "Mimas",
         "Enceladus",
@@ -187,8 +187,8 @@
       "name": "Uranus",
       "description": "The ice giant that rotates on its side, Uranus is unique among planets for its extreme axial tilt of 98 degrees. This causes it to have the most extreme seasons in the solar system, with each pole experiencing 42 years of continuous sunlight followed by 42 years of darkness. Uranus has a faint ring system and 27 known moons. Its atmosphere contains methane, which gives it a blue-green color.",
       "mass": 86.8,
-      "distanceFromSun": 2872.5,
-      "diameterKm": 50724.0,
+      "distance_from_sun": 2872.5,
+      "diameter_km": 50724.0,
       "moons": [
         "Ariel",
         "Umbriel",
@@ -223,8 +223,8 @@
       "name": "Neptune",
       "description": "The windiest planet in our solar system, Neptune has winds reaching speeds of up to 2,100 km/h (1,300 mph). This ice giant is the most distant planet from the Sun and takes 165 Earth years to complete one orbit. Neptune has a deep blue color due to methane in its atmosphere and features the Great Dark Spot, a storm similar to Jupiter's Great Red Spot. It has 14 known moons, including Triton, which orbits backwards.",
       "mass": 102.0,
-      "distanceFromSun": 4495.1,
-      "diameterKm": 49244.0,
+      "distance_from_sun": 4495.1,
+      "diameter_km": 49244.0,
       "moons": [
         "Triton",
         "Nereid",

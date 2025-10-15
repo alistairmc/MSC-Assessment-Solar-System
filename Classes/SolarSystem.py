@@ -23,7 +23,7 @@ class SolarSystem:
         """
         return_planets = []
         for i in range(len(planets)):
-            return_planets.append(Planet(planets[i]["name"], planets[i]["description"], planets[i]["mass"], planets[i]["distanceFromSun"], planets[i]["moons"], ptyp))    
+            return_planets.append(Planet(planets[i]["name"], planets[i]["description"], planets[i]["mass"], planets[i]["diameter_km"], planets[i]["distance_from_sun"], planets[i]["moons"], ptyp))    
         return return_planets
         
     def __init__(self, name, planet_data = None, dwarf_planet_data = None):

@@ -4,8 +4,8 @@ from Classes.Planet import Planet
 
 class PlanetTest(unittest.TestCase):
     def setUp(self) -> None:
-        self.planet = Planet("Mars", "A big red planet where Marvin lives.", 0.642, 227.9, ["Phobos","Deimos"], "planet")
-        self.dwarf_planet = Planet("Pluto", "Once a planet now a dwarf planet.", 0.0146, 5906.4, ["Charon","Nix","Hydra","Kerberos","Styx"], "dwarf planet")
+        self.planet = Planet("Mars", "A big red planet where Marvin lives.", 0.642, 6779.0, 227.9, ["Phobos","Deimos"], "planet")
+        self.dwarf_planet = Planet("Pluto", "Once a planet now a dwarf planet.", 0.0146, 2376.6, 5906.4, ["Charon","Nix","Hydra","Kerberos","Styx"], "dwarf planet")
         
     def tearDown(self) -> None:
         pass

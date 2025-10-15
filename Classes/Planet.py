@@ -12,20 +12,21 @@ class Planet:
     - description (str): Short description of the body.
     - mass (float): Mass value in 10^24 kg units.
     - mass_unit (str): Unit label for mass.
-    - distanceFromSun (float): Distance from the Sun in billion km.
-    - distanceFromSun_unit (str): Unit label for distance.
+    - diameter_km (float): Diameter in km.
+    - distance_from_sun (float): Distance from the Sun in billion km.
+    - distance_from_sun_unit (str): Unit label for distance.
     - moons (list[str]): Names of moons.
     - ptyp (str | list[str]): Body type, e.g. "planet" or "dwarf planet".
     """
     
-    def __init__(self, name, description, mass, distanceFromSun, moons, ptyp = None):
+    def __init__(self, name, description, mass, diameter_km, distance_from_sun, moons, ptyp = None):
         """Initialize a Planet instance.
 
         Args:
             name (str): Name of the body.
             description (str): Short textual description.
             mass (float): Mass value expressed in 10^24 kg.
-            distanceFromSun (float): Distance from the Sun in billion km.
+            distance_from_sun (float): Distance from the Sun in billion km.
             moons (list[str]): List of moon names.
             ptyp (str | list[str]): Body type label(s).
         """
@@ -33,8 +34,9 @@ class Planet:
         self.description = description
         self.mass = mass
         self.mass_unit = "x 10 to the power of 24 kg"
-        self.distanceFromSun = distanceFromSun
-        self.distanceFromSun_unit = "billion km"
+        self.diameter_km = diameter_km
+        self.distance_from_sun = distance_from_sun
+        self.distance_from_sun_unit = "billion km"
         self.moons = moons
         self.ptyp = ptyp if ptyp is not None else []
     
@@ -60,7 +62,7 @@ class Planet:
         Returns:
             str: Distance string in billion km.
         """
-        return f"{self.distanceFromSun} {self.distanceFromSun_unit}"
+        return f"{self.distance_from_sun} {self.distance_from_sun_unit}"
     
     def get_formated_moons(self):
         """Return a comma-separated list of moon names.

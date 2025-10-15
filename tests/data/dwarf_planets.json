@@ -4,7 +4,8 @@
       "name": "Pluto",
       "description": "Once considered the ninth planet, Pluto was reclassified as a dwarf planet in 2006. It's the largest known object in the Kuiper Belt and has a highly elliptical orbit that sometimes brings it closer to the Sun than Neptune. Pluto has a heart-shaped glacier called Tombaugh Regio and five known moons, with Charon being so large that they orbit around a common center of mass.",
       "mass": 0.0146,
-      "distanceFromSun": 5906.4,
+      "distance_from_sun": 5906.4,
+      "diameter_km": 2376.6,
       "moons": [
         "Charon",
         "Nix",
@@ -17,14 +18,16 @@
       "name": "Ceres",
       "description": "The largest object in the asteroid belt between Mars and Jupiter, Ceres was the first dwarf planet to be discovered. It contains about one-third of the asteroid belt's total mass and is the only dwarf planet in the inner solar system. Ceres has a rocky core and an icy mantle, and recent observations suggest it may have a subsurface ocean of liquid water.",
       "mass": 0.00094,
-      "distanceFromSun": 414.0,
+      "distance_from_sun": 414.0,
+      "diameter_km": 939.4,
       "moons": []
     },
     {
       "name": "Haumea",
       "description": "Named after the Hawaiian goddess of childbirth, Haumea is one of the fastest rotating large objects in our solar system, completing a rotation in just 3.9 hours. This rapid spin has stretched it into an elongated, rugby ball-like shape. Haumea has two moons, Hi'iaka and Namaka, and is located in the Kuiper Belt. It's covered in crystalline water ice.",
       "mass": 0.00066,
-      "distanceFromSun": 6440.0,
+      "distance_from_sun": 6440.0,
+      "diameter_km": 1632.0,
       "moons": [
         "Hi'iaka",
         "Namaka"
@@ -34,14 +37,16 @@
       "name": "Makemake",
       "description": "Named after the Rapa Nui god of fertility, Makemake is the second-brightest object in the Kuiper Belt after Pluto. It has a reddish-brown color due to tholins (organic compounds) on its surface. Makemake has no known moons and takes about 310 Earth years to orbit the Sun. Its surface is covered in methane ice and appears to have no atmosphere.",
       "mass": 0.00053,
-      "distanceFromSun": 6850.0,
+      "distance_from_sun": 6850.0,
+      "diameter_km": 1430.0,
       "moons": []
     },
     {
       "name": "Eris",
       "description": "The most massive dwarf planet and the one that led to Pluto's reclassification, Eris is slightly smaller than Pluto but 27% more massive. It's named after the Greek goddess of discord and strife. Eris has one moon, Dysnomia, and takes 557 Earth years to orbit the Sun. Its highly elliptical orbit takes it from 38 to 97 astronomical units from the Sun.",
       "mass": 0.0166,
-      "distanceFromSun": 10125.0,
+      "distance_from_sun": 10125.0,
+      "diameter_km": 2326.0,
       "moons": [
         "Dysnomia"
       ]
