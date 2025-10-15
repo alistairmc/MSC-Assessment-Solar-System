@@ -54,8 +54,8 @@ class SolarSystemTest(unittest.TestCase):
     def test_get_largest_planet(self):
         self.assertEqual(self.the_solar_system.get_largest_planet().name, "Jupiter")
         
-    def test_get_dictonary_of_all_planet_and_dwarf_planet_names_with_mass(self):
-        self.assertEqual(self.the_solar_system.get_dictonary_of_all_planet_and_dwarf_planet_names_with_mass(), {'Mercury': 0.33, 'Venus': 4.87, 'Earth': 5.97, 'Mars': 0.642, 'Jupiter': 1898.0, 'Saturn': 568.0, 'Uranus': 86.8, 'Neptune': 102.0, 'Pluto': 0.0146, 'Ceres': 0.00094, 'Haumea': 0.00066, 'Makemake': 0.00053, 'Eris': 0.0166})
+    def test_get_dictionary_of_all_planet_and_dwarf_planet_names_with_mass(self):
+        self.assertEqual(self.the_solar_system.get_dictionary_of_all_planet_and_dwarf_planet_names_with_mass(), {'Mercury': 0.33, 'Venus': 4.87, 'Earth': 5.97, 'Mars': 0.642, 'Jupiter': 1898.0, 'Saturn': 568.0, 'Uranus': 86.8, 'Neptune': 102.0, 'Pluto': 0.0146, 'Ceres': 0.00094, 'Haumea': 0.00066, 'Makemake': 0.00053, 'Eris': 0.0166})
         
 if __name__ == '__main__':
     unittest.main()

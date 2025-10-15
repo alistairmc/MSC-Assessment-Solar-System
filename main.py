@@ -5,11 +5,9 @@ canvas display. Data is loaded from JSON files located in 'data/'.
 Comments and docstrings created with the help of AI (Cursor).
 """
 import sys
-from tkinter import *
 from Functions.importJsonData import *
 from Classes.QueryParser import QueryParser
 from Classes.SolarSystem import SolarSystem
-from Classes.SolarSystemUi import SolarSystemUi
 
 # Global display mode text
 text_mode = "text-mode"
@@ -29,14 +27,14 @@ def main(display_mode):
     # Load the planet data from json into dictionaries.
     planet_data = importJsonData(planet_json_path)
     if "error" in planet_data:
-        print(f"There was an issue importing the planet json ( {planet_data["error"]} )")
-        exit()
+        print(f'There was an issue importing the planet json ( {planet_data["error"]} )')
+        sys.exit(1)
     
     # Load the planet data from json into dictionaries.  
     dwarf_planet_data = importJsonData(dwarf_planet_json_path)
     if "error" in dwarf_planet_data:
-        print(f"There was an issue importing the dwarf planet json ( {dwarf_planet_data["error"]} )")
-        exit()
+        print(f'There was an issue importing the dwarf planet json ( {dwarf_planet_data["error"]} )')
+        sys.exit(1)
         
     # Create 'The Solar System'.
     the_solar_system = SolarSystem("The Solar System", planet_data , dwarf_planet_data)
@@ -69,7 +67,9 @@ def main(display_mode):
         print("Running in GUI mode.")
         
         # Setup Canvas
-        root = Tk()
+        import tkinter as tk
+        from Classes.SolarSystemUi import SolarSystemUi
+        root = tk.Tk()
         ui_width = 1024
         ui_height = 768
         ui_title = "Solar System Information"
@@ -81,7 +81,7 @@ def main(display_mode):
         root.columnconfigure(0, weight=1)
         root.rowconfigure(0, weight=1)
         solar_system_ui = SolarSystemUi(root)
-        solar_system_ui.grid(column=0, row=0, sticky=(N, W, E, S))
+        solar_system_ui.grid(column=0, row=0, sticky=(tk.N, tk.W, tk.E, tk.S))
         solar_system_ui.config(bg = ui_bg_color)
         solar_system_ui.add_oval(30,30,200,200)
         

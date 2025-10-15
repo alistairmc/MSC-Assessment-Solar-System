@@ -112,7 +112,7 @@ class SolarSystem:
         Returns:
             Planet | None: Matched planet or dwarf planet or None if not found.
         """
-        tmp_dict = self.get_dictonary_of_all_planet_and_dwarf_planet_names_with_mass()
+        tmp_dict = self.get_dictionary_of_all_planet_and_dwarf_planet_names_with_mass()
         min_key = min(tmp_dict, key=tmp_dict.get) #https://www.projectpro.io/recipes/find-maximum-and-minimum-values-in-matrix#mcetoc_1hous19n28
         return self.get_any_planet_type_by_name(min_key)
         
@@ -122,7 +122,7 @@ class SolarSystem:
         Returns:
             Planet | None: Matched planet or dwarf planet or None if not found.
         """
-        tmp_dict = self.get_dictonary_of_all_planet_and_dwarf_planet_names_with_mass()
+        tmp_dict = self.get_dictionary_of_all_planet_and_dwarf_planet_names_with_mass()
         max_key = max(tmp_dict, key=tmp_dict.get) #https://www.projectpro.io/recipes/find-maximum-and-minimum-values-in-matrix#mcetoc_1hous19n28
         return self.get_any_planet_type_by_name(max_key)
 
@@ -153,7 +153,7 @@ class SolarSystem:
         """Return a combined list of all planet and dwarf planet names formatted."""
         return ', '.join(self.get_list_of_all_planet_and_dwarf_planet_names())
 
-    def get_dictonary_of_all_planet_and_dwarf_planet_names_with_mass(self):
+    def get_dictionary_of_all_planet_and_dwarf_planet_names_with_mass(self):
         """Return a combined dictionary of all planet and dwarf planet names with mass as a key : value pair."""
         all_dict = {}
         for planet in self.planets:
