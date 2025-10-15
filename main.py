@@ -14,6 +14,10 @@ from Classes.SolarSystemUi import SolarSystemUi
 # Global display mode text
 text_mode = "text-mode"
 gui_mode = "gui-mode"
+
+# Global display mode text
+planet_json_path = "./data/planets.json"
+dwarf_planet_json_path = "./data/dwarf_planets.json"
   
 def main(display_mode):
     """Run the Solar System application.
@@ -22,10 +26,18 @@ def main(display_mode):
         display_mode (str): Either 'text-mode' or 'gui-mode'.
     """
     
-    # Load the data from json into dictionaries.
-    planet_data = importJsonData("data/planets.json")
-    dwarf_planet_data = importJsonData("data/dwarf_planets.json")
+    # Load the planet data from json into dictionaries.
+    planet_data = importJsonData(planet_json_path)
+    if "error" in planet_data:
+        print(f"There was an issue importing the planet json ( {planet_data["error"]} )")
+        exit()
     
+    # Load the planet data from json into dictionaries.  
+    dwarf_planet_data = importJsonData(dwarf_planet_json_path)
+    if "error" in dwarf_planet_data:
+        print(f"There was an issue importing the dwarf planet json ( {dwarf_planet_data["error"]} )")
+        exit()
+        
     # Create 'The Solar System'.
     the_solar_system = SolarSystem("The Solar System", planet_data , dwarf_planet_data)
     
