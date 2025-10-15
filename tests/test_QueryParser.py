@@ -48,11 +48,11 @@ class QueryParserTest(unittest.TestCase):
             self.query.set_query(item)
             parsed = self.query.parse_query()
             result = self.query.process_query()
-            if result["ui_command"] == "no_result":
+            if result["q_status"] == "no_result":
                 print(f"Failed: {item}")
-                self.assertEqual(result["ui_command"], "result")
+                self.assertEqual(result["q_status"], "result")
             else:
-                self.assertEqual(result["ui_command"], "result")
+                self.assertEqual(result["q_status"], "result")
     
     def test_process_query_no_result(self):
         """Fail result test no_result is returned"""
@@ -60,21 +60,21 @@ class QueryParserTest(unittest.TestCase):
             self.query.set_query("Some random question that won't work")
             parsed = self.query.parse_query()
             result = self.query.process_query()
-            self.assertEqual(result["ui_command"], "no_result")        
+            self.assertEqual(result["q_status"], "no_result")        
 
     def test_help_returns_message(self):
         """process_query should return a help message when 'help' is parsed."""
         self.query.set_query("help")
         self.query.parse_query()
         result = self.query.process_query()
-        self.assertEqual(result["ui_command"], "help")
+        self.assertEqual(result["q_status"], "help")
 
     def test_exit_returns_exit(self):
         """process_query should return the string 'exit' when 'exit' is parsed."""
         self.query.set_query("exit")
         self.query.parse_query()
         result = self.query.process_query()
-        self.assertEqual(result["ui_command"], "exit")
+        self.assertEqual(result["q_status"], "exit")
 
     def test_parse_sets_status_true_for_known_planet(self):
         """A known planet token should set status True and appear in planets list."""
@@ -95,21 +95,21 @@ class QueryParserTest(unittest.TestCase):
         self.query.set_query("Saturn")
         self.query.parse_query()
         result = self.query.process_query()
-        self.assertEqual(result["ui_command"], "result")
+        self.assertEqual(result["q_status"], "result")
 
     def test_mass_property_returns_default_message(self):
         """Including 'Mass' prints mass info and returns default message."""
         self.query.set_query("Saturn Mass")
         self.query.parse_query()
         result = self.query.process_query()
-        self.assertEqual(result["ui_command"], "result")
+        self.assertEqual(result["q_status"], "result")
 
     def test_membership_question_returns_default_message(self):
         """Membership question prints membership info and returns default message."""
         self.query.set_query("Pluto Planets")
         self.query.parse_query()
         result = self.query.process_query()
-        self.assertEqual(result["ui_command"], "result")
+        self.assertEqual(result["q_status"], "result")
         
 if __name__ == '__main__':
     unittest.main()

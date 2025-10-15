@@ -42,7 +42,7 @@ def main(display_mode):
             the_query.set_query(use_input)
             the_query.parse_query()
             search_result = the_query.process_query()
-            match search_result["ui_command"]:
+            match search_result["q_status"]:
                 case "exit":
                     print(search_result["msg"])
                     exit_state = True
