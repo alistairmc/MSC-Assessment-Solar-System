@@ -66,36 +66,9 @@ def main(display_mode):
     elif display_mode == gui_mode:
         print("Running in GUI mode.")
         
-        # Setup Tkinter variables.
-        import tkinter as tk
-        from Classes.SolarSystemUi import SolarSystemUi
-        root = tk.Tk()
-        ui_width = 1032
-        ui_height = 768
-        ui_grid_min_row = 64
-        ui_grid_min_col = 86
-        ui_title = "Solar System Information"
-        ui_bg_color = "black"
-        solar_system_ui_height = ui_grid_min_row * 11
-        
-        # Setup root window.
-        root.title(ui_title)
-        root.geometry(f"{ui_width}x{ui_height}+0+0")
-        root.resizable(False, False)
-        
-        # Fixed size 12x12 grid config.
-        root.columnconfigure(list(range(12)), weight=1, minsize=ui_grid_min_col) # https://www.reddit.com/r/learnpython/comments/1aye2oz/tkinter_grid_layout_and_rowcolumn_configuring/
-        root.rowconfigure(list(range(12)), weight=1, minsize=ui_grid_min_row)
-        
-        solar_system_ui = SolarSystemUi(the_solar_system, root, width = ui_width, height = solar_system_ui_height)
-        solar_system_ui.grid(column=0, row=0, columnspan=12, rowspan=11)
-        solar_system_ui.config(bg = ui_bg_color)
-        
-        # Render planets.
-        for planet in the_solar_system.planets:
-            solar_system_ui.add_planet(planet.get_relative_planet_canvas_x() ,int(solar_system_ui_height / 4.5) ,planet.get_relative_planet_canvas_diameter(), planet.name)
-        
-        root.mainloop()
+        from Classes.SolarSystemGui import SolarSystemGui
+        solar_system_gui = SolarSystemGui(the_solar_system)
+        solar_system_gui.mainloop()
       
 if __name__ == "__main__":
     input_mode = text_mode
