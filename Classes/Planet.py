@@ -114,6 +114,27 @@ class Planet:
         else:
             print(f"{self.name} has no moons.")
     
+    def get_relative_planet_canvas_x(self):
+        """Calculates the relative x position for display on canvas.
+
+        Returns:
+            int: x position. 
+        """
+        if self.distance_from_sun <= 300:
+            x_pos = int(self.distance_from_sun * 1.5)
+        else:
+            x_pos = int(self.distance_from_sun / 4.3) + 300
+        return x_pos
+    
+    def get_relative_planet_canvas_diameter(self):
+        """Calculates the relative diameter for display on canvas.
+
+        Returns:
+            int: diameter. 
+        """
+        diam = int(self.diameter_km / 1000)
+        return diam
+    
     def __str__(self):
         """Return a concise string representation of the planet/dwarf planet."""
         return f"Name: {self.name}, Type:{self.ptyp}, Number of moons: {self.get_number_of_moons()}, Description: {self.description}"
