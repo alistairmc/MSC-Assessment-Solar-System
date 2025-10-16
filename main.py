@@ -76,7 +76,7 @@ def main(display_mode):
         ui_grid_min_col = 86
         ui_title = "Solar System Information"
         ui_bg_color = "black"
-        solar_system_ui_height = ui_grid_min_row * 6
+        solar_system_ui_height = ui_grid_min_row * 11
         
         # Setup root window.
         root.title(ui_title)
@@ -88,12 +88,12 @@ def main(display_mode):
         root.rowconfigure(list(range(12)), weight=1, minsize=ui_grid_min_row)
         
         solar_system_ui = SolarSystemUi(the_solar_system, root, width = ui_width, height = solar_system_ui_height)
-        solar_system_ui.grid(column=0, row=1, columnspan=12, rowspan=6)
+        solar_system_ui.grid(column=0, row=0, columnspan=12, rowspan=11)
         solar_system_ui.config(bg = ui_bg_color)
         
         # Render planets.
         for planet in the_solar_system.planets:
-            solar_system_ui.add_planet(planet.get_relative_planet_canvas_x() ,int(solar_system_ui_height / 2) ,planet.get_relative_planet_canvas_diameter(), planet.name)
+            solar_system_ui.add_planet(planet.get_relative_planet_canvas_x() ,int(solar_system_ui_height / 4.5) ,planet.get_relative_planet_canvas_diameter(), planet.name)
         
         root.mainloop()
       

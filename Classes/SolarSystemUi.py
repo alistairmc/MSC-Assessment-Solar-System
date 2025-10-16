@@ -7,10 +7,10 @@ from tkinter import Canvas
 class SolarSystemUi(Canvas):
     """Thin wrapper around 'tkinter.Canvas' with convenience drawing helpers."""
     def add_canvas_title(self):
-        self.create_text(516, 30, fill=self._default_color, font="Arial 25", text="Our Solar System", tags=("header"))
+        self.create_text(516, 30, fill=self._default_color, font="Arial 25", text="Planets in our Solar System ", tags=("header"))
         
     def add_canvas_footer(self):
-        self.create_text(516, 360, fill=self._default_color, font="Arial 12", text="Planets are displayed to scale; distances between Mars, Jupiter, Saturn, and Uranus have been condensed to fit the screen.", tags=("footer"))
+        self.create_text(516, 300, fill=self._default_color, font="Arial 12", text="Planets are displayed to scale; distances between Mars, Jupiter, Saturn, and Uranus have been condensed to fit the screen.", tags=("footer"))
     
     def __init__(self, solar_system, parent, **kwargs):
         """Initialize the canvas and default drawing styles.
