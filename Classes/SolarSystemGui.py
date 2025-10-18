@@ -21,14 +21,16 @@ class SolarSystemGui(tk.Tk):
         self.solar_system_ui_height = self.ui_height
         self.solar_system = solar_system
         self.query_parser = query_parser
-        self._default_light_color = "#01EE01"
-        self._default_light_fill_color = "#004400"
+        self._default_light_color = "#84FF84"
+        self._default_light_fill_color = "#006600"
         self._default_color = "#009900"
         self._default_fill_color = "#002200"
         self._default_dark_color = "#004900"
         self._default_dark_fill_color = "#001100"
         self._default_line_width = 3
         self._user_text_input_value = tk.StringVar()
+        self._planets_gfx = []
+        self._dwarf_planets_gfx = []
 
         # Setup window.
         self.title(self.ui_title)
@@ -49,6 +51,7 @@ class SolarSystemGui(tk.Tk):
         self.add_dwarf_planet_panel()
         self.add_query_input_panel()
         self.add_query_display_panel()
+        self.bind_click_events()
         self.add_footer()
         
     def add_planet(self, cx = 0, cy = 0, d = 0, title_text = "", color = None, bg_color = None, l_width = None):
@@ -78,17 +81,56 @@ class SolarSystemGui(tk.Tk):
         title_x = cx
         title_y = cy + (d / 2) + 15
     
-        self.canvas.create_oval(x1, y1, x2, y2, outline = color, fill = bg_color, width = l_width, tags=(title_text, "planet"))
-        if title_text != "":
-            self.canvas.create_text(title_x, title_y, fill=color, font="Arial 15", text=title_text.title(), tags=(title_text, "planet", "planet_label"))
+        tmp_planet = self.canvas.create_oval(x1, y1, x2, y2, outline = color, fill = bg_color, width = l_width, tags=("click_target", title_text))
+        tmp_planet_label = self.canvas.create_text(title_x, title_y, fill=color, font="Arial 15", text=title_text.title(), tags=("click_target", title_text))
+        planet_item = {
+            "name": title_text,
+            "planet": tmp_planet, 
+            "label": tmp_planet_label
+            }
+        
+        return planet_item
+    
+    def add_dwarf_planet(self, dwarf_planet_name, dwarf_planet_x, dwarf_planet_y):
+        tmp_dwarf_planet_label = self.canvas.create_text(dwarf_planet_x, dwarf_planet_y, width=200, fill=self._default_color, anchor=tk.W, font="Arial 18", text=dwarf_planet_name.title(), tags=("click_target", dwarf_planet_name.title()))
+        dwarf_planet_item = {
+            "name": dwarf_planet_name,
+            "label": tmp_dwarf_planet_label
+            }
+        return dwarf_planet_item
     
     # Render solar system.
     def add_solar_system_panel(self):
         self.canvas.create_rectangle(25, 25, 1025, 235, outline = self._default_dark_color, fill=self._default_dark_fill_color, width=self._default_line_width)
         self.canvas.create_text(50, 60, fill=self._default_dark_color, anchor=tk.W, font="Arial 23", text="Planets in our Solar System ")
         for planet in self.solar_system.planets:
-            self.add_planet(planet.get_relative_planet_canvas_x() ,120 ,planet.get_relative_planet_canvas_diameter(), planet.name)
+            self._planets_gfx.append(self.add_planet(planet.get_relative_planet_canvas_x() ,120 ,planet.get_relative_planet_canvas_diameter(), planet.name))
+
+    def bind_click_events(self):
+        for planet in self._planets_gfx:
+            self.canvas.tag_bind(planet["planet"], '<Button-1>', self.object_clicked_handler)
+            self.canvas.tag_bind(planet["label"], '<Button-1>', self.object_clicked_handler)
+        for dwarf_planet in self._dwarf_planets_gfx:
+            self.canvas.tag_bind(dwarf_planet["label"], '<Button-1>', self.object_clicked_handler)
     
+    # Set active planet icon and reset others.
+    def set_active_planet_gfx(self, planet_name = ""):
+        for planet in self._planets_gfx:
+            if planet["name"] == planet_name:
+                self.canvas.itemconfigure(planet["planet"], fill = self._default_light_fill_color, outline = self._default_light_color)
+                self.canvas.itemconfigure(planet["label"], fill = self._default_light_color)
+            else: 
+                self.canvas.itemconfigure(planet["planet"], fill = self._default_fill_color, outline = self._default_color)
+                self.canvas.itemconfigure(planet["label"], fill = self._default_color)
+    
+    # Set active planet icon and reset others.
+    def set_active_dwarf_planet_gfx(self, dwarf_planet_name = ""):
+        for dwarf_planet in self._dwarf_planets_gfx:
+            if dwarf_planet["name"] == dwarf_planet_name:
+                self.canvas.itemconfigure(dwarf_planet["label"], fill = self._default_light_color)
+            else: 
+                self.canvas.itemconfigure(dwarf_planet["label"], fill = self._default_color)
+                
     # Render Footer. 
     def add_footer(self):
         self.canvas.create_rectangle(25, 700, 1025, 750, outline = self._default_dark_color, fill=self._default_dark_fill_color, width=self._default_line_width)
@@ -104,6 +146,8 @@ class SolarSystemGui(tk.Tk):
         # Add query submit button ( Wanted to style this but there is a bug for Mac so just leaving stock).
         self._query_button = tk.Button( text="Search", font = ("Arial", 18), command=self.query_handler )
         self._query_button.place(x=910, y=274)
+        # Bind the enter key
+        self.bind('<Return>', self.enter_key_handler)
     
     #Render Info Panel.
     def add_query_display_panel(self):
@@ -139,10 +183,9 @@ class SolarSystemGui(tk.Tk):
         dwarf_planet_x = 50
         dwarf_planet_y = 375
         for dwarf_planet in self.solar_system.dwarf_planets:
-            tmp_tag = "dwarf_planet_panel_" + dwarf_planet.name
-            self.canvas.create_text(dwarf_planet_x, dwarf_planet_y, width=200, fill=self._default_color, anchor=tk.W, font="Arial 18", text=dwarf_planet.name.title(), tags=("dwarf_planet_panel", "dwarf_planet_panel_item", tmp_tag))
+            self._dwarf_planets_gfx.append(self.add_dwarf_planet(dwarf_planet.name, dwarf_planet_x, dwarf_planet_y))
             dwarf_planet_y += 35
-    
+
     def update_query_display_panel(self, search_result):
         if search_result["q_status"] == "exit":
             sys.exit(1)
@@ -150,8 +193,10 @@ class SolarSystemGui(tk.Tk):
             self.canvas.itemconfigure(self.canvas_query_result_text, text=self.query_parser.get_query_result().query_result)
         elif search_result["q_status"] == "no_result" or search_result["q_status"] == "help":
             self.canvas.itemconfigure(self.canvas_query_result_text, text=search_result["msg"])
-        print(self.query_parser.get_query_result())
+
         # Clear or set planet info
+        self.set_active_planet_gfx(self.query_parser.get_query_result().name)
+        self.set_active_dwarf_planet_gfx(self.query_parser.get_query_result().name)
         self.canvas.itemconfigure(self.canvas_planet_name_text, text=self.query_parser.get_query_result().name)
         self.canvas.itemconfigure(self.canvas_planet_type_text, text=self.query_parser.get_query_result().ptyp)
         self.canvas.itemconfigure(self.canvas_planet_mass_text, text=self.query_parser.get_query_result().mass)
@@ -164,3 +209,21 @@ class SolarSystemGui(tk.Tk):
         self.query_parser.parse_query()
         search_result = self.query_parser.process_query()
         self.update_query_display_panel(search_result)
+    
+    def enter_key_handler(self, event):
+            self.query_handler()
+            
+    def object_clicked_handler(self, event):
+        clicked_item = self.canvas.find_closest(event.x, event.y)
+        clicked_tags = self.canvas.gettags(clicked_item)
+        clicked_planet = list(set(clicked_tags) & set(self.query_parser._planet_list))
+        clicked_dwarf_planet = list(set(clicked_tags) & set(self.query_parser._dwarf_planet_list))
+
+        if clicked_planet:
+            self._user_text_input_value.set(clicked_planet[0])
+            self.query_handler()
+        elif clicked_dwarf_planet:
+            self._user_text_input_value.set(clicked_dwarf_planet[0])
+            self.query_handler()
+        
+        
