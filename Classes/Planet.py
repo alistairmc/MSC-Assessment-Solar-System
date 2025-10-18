@@ -19,7 +19,7 @@ class Planet:
     - ptyp (str | list[str]): Body type, e.g. "planet" or "dwarf planet".
     """
     
-    def __init__(self, name, description, mass, diameter_km, distance_from_sun, moons, ptyp = None):
+    def __init__(self, name, description, mass, diameter_km, distance_from_sun, moons, ptyp = None, selected = False):
         """Initialize a Planet instance.
 
         Args:
@@ -29,6 +29,7 @@ class Planet:
             distance_from_sun (float): Distance from the Sun in billion km.
             moons (list[str]): List of moon names.
             ptyp (str | list[str]): Body type label(s).
+            selected: (bool) gui selected or not.
         """
         self.name = name
         self.description = description
@@ -39,6 +40,7 @@ class Planet:
         self.distance_from_sun_unit = "billion km"
         self.moons = moons
         self.ptyp = ptyp if ptyp is not None else []
+        self.selected = selected
     
     def get_number_of_moons(self):
         """Return the number of moons for this body.
@@ -72,48 +74,99 @@ class Planet:
         """
         return ', '.join(self.moons)
     
-    def print_text_mode(self):
+    def render_planet(self, display_mode):
         """Print all key properties in a compact, human-readable form.
 
-        Intended for CLI-style output; does not return a value.
+        In text-mode prints values and returns dict, gui-mode just returns dict
         """
-        print(f"Name: {self.name}")
-        print(f"Type: {self.ptyp.title()}")
-        print(f"Mass: {self.get_formated_mass()}")
-        print(f"Distance from the Sun: {self.get_formated_distance_from_sun()}")
-        print(f"Moons: {self.get_formated_moons()}")
-        print(f"Description: {self.description}")
+        return_val = {
+            "Name": self.name,
+            "Type": self.ptyp.title(),
+            "Mass": self.get_formated_mass(),
+            "Distance_from_the_sun": self.get_formated_distance_from_sun(),
+            "Moons": self.get_formated_moons(),
+            "Description": self.description,
+            "query_result": f"Here is all the info I have for {self.name}."
+        }
+        
+        if display_mode == "text-mode":
+            print(return_val["query_result"])
+            print(f"Name: {return_val["Name"]}")
+            print(f"Type: {return_val["Type"]}")
+            print(f"Mass: {return_val["Mass"]}")
+            print(f"Distance from the Sun: {return_val["Distance_from_the_sun"]}")
+            print(f"Moons: {return_val["Moons"]}")
+            print(f"Description: {return_val["Description"]}")
+            
+        return return_val 
     
-    def print_mass_text_mode(self):
+    def render_mass(self, display_mode):
         """Print only the body's name and mass with units.
 
-        Intended for CLI-style output; does not return a value.
+        In text-mode prints values and returns dict, gui-mode just returns dict
         """
-        print(f"Name: {self.name}")
-        print(f"Mass: {self.get_formated_mass()}")
+        return_val = {
+            "Name": self.name,
+            "Type": self.ptyp.title(),
+            "Mass": self.get_formated_mass(),
+            "Distance_from_the_sun": self.get_formated_distance_from_sun(),
+            "Moons": self.get_formated_moons(),
+            "Description": {self.description},
+            "query_result": f"The mass of {self.name} is {self.get_formated_mass()}."
+        }
+        
+        if display_mode == "text-mode":
+            print({return_val["query_result"]})
+        
+        return return_val 
     
-    def print_distance_from_sun_text_mode(self):
+    def render_distance_from_sun(self, display_mode):
         """Print only the body's name and distance from the Sun with units.
 
-        Intended for CLI-style output; does not return a value.
+        In text-mode prints values and returns dict, gui-mode just returns dict
         """
-        print(f"Name: {self.name}")
-        print(f"Distance from the Sun: {self.get_formated_distance_from_sun()}")
+        return_val = {
+            "Name": self.name,
+            "Type": self.ptyp.title(),
+            "Mass": self.get_formated_mass(),
+            "Distance_from_the_sun": self.get_formated_distance_from_sun(),
+            "Moons": self.get_formated_moons(),
+            "Description": {self.description},
+            "query_result": f"{self.name} is {self.get_formated_distance_from_sun()} from the Sun."
+        }
+        
+        if display_mode == "text-mode":
+            print({return_val["query_result"]})
+            
+        return return_val 
     
-    def print_number_of_moons_with_name_list_text_mode(self):
+    def render_number_of_moons_with_name_list(self, display_mode):
         """Print the number of moons and, if present, their names.
 
         Produces grammatically correct output for zero, one, or multiple moons.
-        Intended for CLI-style output; does not return a value.
+        In text-mode prints values and returns dict, gui-mode just returns dict
         """
         num_moons = self.get_number_of_moons()
+        tmp_query_result = ""
         if num_moons == 1:
-            print(f"{self.name} has {num_moons} moon, named {self.get_formated_moons()}.")
+            tmp_query_result = f"{self.name} has {num_moons} moon, named {self.get_formated_moons()}."
         elif num_moons >= 2:
-            print(f"{self.name} has {num_moons} moons, their names are {self.get_formated_moons()}.")
+            tmp_query_result = f"{self.name} has {num_moons} moons, their names are {self.get_formated_moons()}."
         else:
-            print(f"{self.name} has no moons.")
-    
+            tmp_query_result = f"{self.name} has no moons."
+        
+        return_val = {
+            "Name": self.name,
+            "Type": self.ptyp.title(),
+            "Mass": self.get_formated_mass(),
+            "Distance_from_the_sun": self.get_formated_distance_from_sun(),
+            "Moons": self.get_formated_moons(),
+            "Description": {self.description},
+            "query_result": tmp_query_result
+        }
+        
+        return return_val      
+        
     def get_relative_planet_canvas_x(self):
         """Calculates the relative x position for display on canvas.
 

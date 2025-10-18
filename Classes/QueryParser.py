@@ -30,7 +30,7 @@ class QueryParser:
     - _help_text (str): Short help message.
     """   
 
-    def __init__(self, solar_system, display_mode):
+    def __init__(self, solar_system, display_mode, query_result):
         """Create a QueryParser.
 
         Args:
@@ -38,6 +38,7 @@ class QueryParser:
         """
         self._display_mode = display_mode
         self._query = ""
+        self._query_result = query_result
         self._query_list = []
         self._query_solar_system = solar_system
         self._moon_list = solar_system.get_list_of_all_moon_names()
@@ -64,11 +65,16 @@ class QueryParser:
                     "data_properties": [],
                     "question_words": []
                 }
-        self.default_return_item = {
+        self._default_return_item_txt = "No valid query to search, try 'help' for instructions."
+        self._default_return_item = {
                             "q_status": "no_result",
-                            "msg": "No valid query to search, try 'help' for instructions.",
+                            "msg": self._default_return_item_txt,
                         }
+        print(f"Running in {self._display_mode}")
         
+    def get_query_result(self):
+        return self._query_result
+    
     def __get_items_from_list(self, the_list):
         """Return matched items from the given list based on current query words.
 
@@ -142,7 +148,7 @@ class QueryParser:
                 }
         return self._parsed_query
 
-    def _print_single_full_result(self, search_planet):
+    def _render_single_full_result(self, search_planet):
         """Print the full information for a single body by name.
 
         Args:
@@ -156,11 +162,13 @@ class QueryParser:
         # Search planets.
         search_result = self._query_solar_system.get_any_planet_type_by_name(search_planet)
         if not search_result:
+            self._query_result.set_query_result(self._default_return_item_txt)  
             return False
-        search_result.print_text_mode()
+        render_result = search_result.render_planet(self._display_mode)
+        self._query_result.set_query_result(render_result["query_result"], render_result["Name"], render_result["Description"], render_result["Mass"], render_result["Distance_from_the_sun"], render_result["Moons"], render_result["Type"])  
         return True
     
-    def _print_single_mass_result(self, search_planet):
+    def _render_single_mass_result(self, search_planet):
         """Print only the mass information for a single body by name.
 
         Args:
@@ -174,11 +182,13 @@ class QueryParser:
         # Search planets.
         search_result = self._query_solar_system.get_any_planet_type_by_name(search_planet)
         if not search_result:
+            self._query_result.set_query_result(self._default_return_item_txt) 
             return False
-        search_result.print_mass_text_mode()
+        render_result = search_result.render_mass(self._display_mode)
+        self._query_result.set_query_result(render_result["query_result"], render_result["Name"], render_result["Description"], render_result["Mass"], render_result["Distance_from_the_sun"], render_result["Moons"], render_result["Type"])  
         return True
 
-    def _print_single_distance_from_sun_result(self, search_planet):
+    def _render_single_distance_from_sun_result(self, search_planet):
         """Print only the distance-from-Sun for a single body by name.
 
         Args:
@@ -192,48 +202,64 @@ class QueryParser:
         # Search planets.
         search_result = self._query_solar_system.get_any_planet_type_by_name(search_planet)
         if not search_result:
+            self._query_result.set_query_result(self._default_return_item_txt)
             return False
-        search_result.print_distance_from_sun_text_mode()
+        render_result = search_result.render_distance_from_sun(self._display_mode)
+        self._query_result.set_query_result(render_result["query_result"], render_result["Name"], render_result["Description"], render_result["Mass"], render_result["Distance_from_the_sun"], render_result["Moons"], render_result["Type"])  
         return True
 
-    def _print_sun_message(self):
+    def _render_sun_message(self):
         """Print a hint when the query refers to the Sun without specifics."""
-        print("I have no specific information on the Sun, you can ask questions like 'How far is pluto from the sun?',")
-    
-    def _print_number_planets(self):
+        tmp_output_text = "I have no specific information on the Sun, you can ask questions like 'How far is pluto from the sun?'."
+        self._query_result.set_query_result(tmp_output_text) 
+        print(tmp_output_text) 
+        
+    def _render_number_planets(self):
         """Print the counts of planets and dwarf planets in the system."""
-        print(f"There are {self._query_solar_system.get_number_of_planets()} planets and {self._query_solar_system.get_number_of_dwarf_planets()} dwarf planets") 
+        tmp_output_text = f"There are {self._query_solar_system.get_number_of_planets()} planets and {self._query_solar_system.get_number_of_dwarf_planets()} dwarf planets"
+        self._query_result.set_query_result(tmp_output_text) 
+        print(tmp_output_text) 
     
-    def _print_largest_planet(self):
+    def _render_largest_planet(self):
         """Print the largest planet in the system"""
         largest_planet = self._query_solar_system.get_largest_planet()
         if not largest_planet:
+            self._query_result.set_query_result(self._default_return_item_txt) 
             return False
-        else:
-            largest_planet.print_mass_text_mode()
-            return True
+        render_result = largest_planet.render_mass(self._display_mode)
+        self._query_result.set_query_result(f"{render_result["Name"]} is the largest planet. {render_result["query_result"]}", render_result["Name"], render_result["Description"], render_result["Mass"], render_result["Distance_from_the_sun"], render_result["Moons"], render_result["Type"])  
+        return True
     
-    def _print_smallest_planet(self):
+    def _render_smallest_planet(self):
         """Print the smallest planet in the system"""
         smallest_planet = self._query_solar_system.get_smallest_planet()
         if not smallest_planet:
+            self._query_result.set_query_result(self._default_return_item_txt) 
             return False
-        else:
-            smallest_planet.print_mass_text_mode()
-            return True
+        render_result = smallest_planet.render_mass(self._display_mode)
+        self._query_result.set_query_result(f"{render_result["Name"]} is the smallest planet. {render_result["query_result"]}", render_result["Name"], render_result["Description"], render_result["Mass"], render_result["Distance_from_the_sun"], render_result["Moons"], render_result["Type"])  
+        return True
     
-    def _print_in_planet_list(self, the_planet):
+    def _render_in_planet_list(self, the_planet):
         """Print whether `the_planet` is in the planet list.
 
         Returns:
             bool: False if `the_planet` is falsy, otherwise True after printing.
         """
         if not the_planet:
+            self._query_result.set_query_result(self._default_return_item_txt) 
             return False
-        print(f"{the_planet} is in the list of planets.")
+        tmp_output_text = f"{the_planet} is in the list of planets."
+        if self._display_mode == "text-mode":
+            self._query_result.set_query_result(tmp_output_text) 
+            print(tmp_output_text)
+            return True
+        search_result = self._query_solar_system.get_any_planet_type_by_name(the_planet)
+        render_result = search_result.render_planet(self._display_mode)
+        self._query_result.set_query_result(tmp_output_text, render_result["Name"], render_result["Description"], render_result["Mass"], render_result["Distance_from_the_sun"], render_result["Moons"], render_result["Type"])
         return True
         
-    def _print_in_dwarf_planet_list(self, the_planet):
+    def _render_in_dwarf_planet_list(self, the_planet):
         """Print whether `the_planet` is in the dwarf planet list.
 
         Returns:
@@ -241,10 +267,17 @@ class QueryParser:
         """
         if not the_planet:
             return False
-        print(f"{the_planet} is in the list of dwarf planets.")
+        tmp_output_text = f"{the_planet} is in the list of dwarf planets."
+        if self._display_mode == "text-mode":
+            self._query_result.set_query_result(tmp_output_text) 
+            print(tmp_output_text)
+            return True
+        search_result = self._query_solar_system.get_any_planet_type_by_name(the_planet)
+        render_result = search_result.render_planet(self._display_mode)
+        self._query_result.set_query_result(tmp_output_text, render_result["Name"], render_result["Description"], render_result["Mass"], render_result["Distance_from_the_sun"], render_result["Moons"], render_result["Type"])
         return True
-        
-    def _print_not_in_either_list(self, the_planet):
+    
+    def _render_not_in_either_list(self, the_planet):
         """Print that `the_planet` is not in either planet or dwarf list.
 
         Returns:
@@ -252,10 +285,17 @@ class QueryParser:
         """
         if not the_planet:
             return False
-        print(f"{the_planet} is not in the list of planets or dwarf planets.")
+        tmp_output_text = f"{the_planet} is not in the list of planets or dwarf planets."
+        if self._display_mode == "text-mode":
+            self._query_result.set_query_result(tmp_output_text) 
+            print(tmp_output_text)
+            return True
+        search_result = self._query_solar_system.get_any_planet_type_by_name(the_planet)
+        render_result = search_result.render_planet(self._display_mode)
+        self._query_result.set_query_result(tmp_output_text, render_result["Name"], render_result["Description"], render_result["Mass"], render_result["Distance_from_the_sun"], render_result["Moons"], render_result["Type"])
         return True
     
-    def _print_single_moons_result(self, search_planet):
+    def _render_single_moons_result(self, search_planet):
         """Print the moon count and names for a single body by name.
 
         Args:
@@ -266,21 +306,25 @@ class QueryParser:
         """
         if not search_planet:
             return False
-        # Search result.
+        # Search planets.
         search_result = self._query_solar_system.get_any_planet_type_by_name(search_planet)
         if not search_result:
+            self._query_result.set_query_result(self._default_return_item_txt) 
             return False
-        search_result.print_number_of_moons_with_name_list_text_mode()
+        render_result = search_result.render_number_of_moons_with_name_list(self._display_mode)
+        self._query_result.set_query_result(render_result["query_result"], render_result["Name"], render_result["Description"], render_result["Mass"], render_result["Distance_from_the_sun"], render_result["Moons"], render_result["Type"])  
         return True
     
-    def _print_combined_planet_list(self):
+    def _render_combined_planet_list(self):
         """Print list of all planets and dwarf planets.
 
         Returns:
-            bool: True if a body was found and printed; otherwise False.
+            bool: True.
         """
-        print(self._query_solar_system.get_formatted_list_of_all_planet_and_dwarf_planet_names())
-        
+        tmp_output_text = self._query_solar_system.get_formatted_list_of_all_planet_and_dwarf_planet_names()
+        self._query_result.set_query_result(tmp_output_text)
+        print(tmp_output_text)
+        return True
     
     def _process_ui_commands(self):
         """Interpret UI words like Help/Exit/Quit and return a command dict.
@@ -289,7 +333,7 @@ class QueryParser:
             dict | None: Command dict if a UI word is found, or None.
         """
         # check for ui commands and return dictionary.
-        tmp_return_item = self.default_return_item
+        tmp_return_item = self._default_return_item
         for ui_word in self._parsed_query["ui_words"]:
             match ui_word.lower():
                 case "help":
@@ -344,11 +388,11 @@ class QueryParser:
         # UI-only commands take priority unless other query words present ( exit quick ).
         if ui_count >= 1 and p_dp_m_s_count == 0 and query_word_count == 0 and datp_count == 0:
             ui_return = self._process_ui_commands()
-            return ui_return if ui_return else self.default_return_item
+            return ui_return if ui_return else self._default_return_item
 
         # If nothing recognized, return default no_result ( exit quick ).
         if not self._parsed_query["status"] or (p_dp_m_s_count == 0 and query_word_count == 0 and datp_count == 0):
-            return self.default_return_item
+            return self._default_return_item
 
         # Combine planets and dwarf_planets into one list.
         query_bodies = planets + dwarf_planets
@@ -363,27 +407,27 @@ class QueryParser:
             query_word_all_prop = any(q in self._data_properties_everything_words for q in data_properties) # List comprehension https://www.geeksforgeeks.org/python/python-list-comprehension/
     
             if query_planet_present and query_word_largest and not query_word_count:
-                self._print_largest_planet()
-                return {"q_status": "result", "msg": "_print_largest_planet()"}
+                self._render_largest_planet()
+                return {"q_status": "result", "msg": "_render_largest_planet()"}
             if query_planet_present and query_word_smallest and not query_word_count:
-                self._print_smallest_planet()
-                return {"q_status": "result", "msg": "_print_smallest_planet()"}
+                self._render_smallest_planet()
+                return {"q_status": "result", "msg": "_render_smallest_planet()"}
             if query_planet_present and query_word_count and not query_word_all_prop:
-                self._print_number_planets()
-                return {"q_status": "result", "msg": "_print_number_planets()"}
+                self._render_number_planets()
+                return {"q_status": "result", "msg": "_render_number_planets()"}
             if query_planet_present and query_word_count and query_word_all_prop:
-                self._print_combined_planet_list()
-                return {"q_status": "result", "msg": "_print_combined_planet_list()"}
+                self._render_combined_planet_list()
+                return {"q_status": "result", "msg": "_render_combined_planet_list()"}
             
         # Sun-only mention.
         if len(sun) == 1 and len(query_bodies) == 0:
-            self._print_sun_message()
-            return {"q_status": "result", "msg": "_print_sun_message()"}
+            self._render_sun_message()
+            return {"q_status": "result", "msg": "_render_sun_message()"}
 
         # Distance from the Sun for a single body.
         if len(sun) == 1 and len(query_bodies) == 1:
-            self._print_single_distance_from_sun_result(query_bodies[0])
-            return {"q_status": "result", "msg": f"_print_single_distance_from_sun_result({query_bodies[0]})"}
+            self._render_single_distance_from_sun_result(query_bodies[0])
+            return {"q_status": "result", "msg": f"_render_single_distance_from_sun_result({query_bodies[0]})"}
 
         # More than one body mentioned return warning.
         if p_dp_m_s_count >= 2:
@@ -394,8 +438,8 @@ class QueryParser:
 
         # Exactly one body and no params return full info.
         if p_dp_m_s_count == 1 and query_word_count == 0 and datp_count == 0:
-            self._print_single_full_result(query_bodies[0])
-            return {"q_status": "result", "msg": f"_print_single_full_result({query_bodies[0]})"}
+            self._render_single_full_result(query_bodies[0])
+            return {"q_status": "result", "msg": f"_render_single_full_result({query_bodies[0]})"}
 
         # Exactly one body with parameters.
         if p_dp_m_s_count == 1 and (datp_count >= 1 or query_word_count >= 1):
@@ -403,28 +447,28 @@ class QueryParser:
             if len(data_properties) >= 1:
                 for tmp_property in data_properties:
                     if tmp_property in self._data_properties_everything_words:
-                        self._print_single_full_result(query_bodies[0])
-                        return {"q_status": "result", "msg": f"_print_single_full_result({query_bodies[0]})"}
+                        self._render_single_full_result(query_bodies[0])
+                        return {"q_status": "result", "msg": f"_render_single_full_result({query_bodies[0]})"}
                     if tmp_property in self._mass_direct_alt_words:
-                        self._print_single_mass_result(query_bodies[0])
-                        return {"q_status": "result", "msg": f"_print_single_mass_result({query_bodies[0]})"}
+                        self._render_single_mass_result(query_bodies[0])
+                        return {"q_status": "result", "msg": f"_render_single_mass_result({query_bodies[0]})"}
                     if tmp_property in self._moons_direct_alt_words:
-                        self._print_single_moons_result(query_bodies[0])
-                        return {"q_status": "result", "msg": f"_print_single_moons_result({query_bodies[0]})"}
+                        self._render_single_moons_result(query_bodies[0])
+                        return {"q_status": "result", "msg": f"_render_single_moons_result({query_bodies[0]})"}
 
             # Question words like membership in planets list.
             if len(question_words) >= 1 and "Planets" in question_words:
                 if query_bodies[0] in self._planet_list:
-                    self._print_in_planet_list(query_bodies[0])
-                    return {"q_status": "result", "msg": f"_print_in_planet_list({query_bodies[0]})"}
+                    self._render_in_planet_list(query_bodies[0])
+                    return {"q_status": "result", "msg": f"_render_in_planet_list({query_bodies[0]})"}
                 if query_bodies[0] in self._dwarf_planet_list:
-                    self._print_in_dwarf_planet_list(query_bodies[0])
-                    return {"q_status": "result", "msg": f"_print_in_dwarf_planet_list({query_bodies[0]})"}
-                self._print_not_in_either_list(query_bodies[0])
-                return {"q_status": "result", "msg": f"_print_not_in_either_list({query_bodies[0]})"}
+                    self._render_in_dwarf_planet_list(query_bodies[0])
+                    return {"q_status": "result", "msg": f"_render_in_dwarf_planet_list({query_bodies[0]})"}
+                self._render_not_in_either_list(query_bodies[0])
+                return {"q_status": "result", "msg": f"_render_not_in_either_list({query_bodies[0]})"}
 
         # Fallback.
-        return self.default_return_item
+        return self._default_return_item
     
     def __str__(self):
         """Return a short string representation of the query state."""

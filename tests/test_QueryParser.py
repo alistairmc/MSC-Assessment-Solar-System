@@ -9,6 +9,7 @@ import unittest
 from Functions.importJsonData import importJsonData
 from Classes.SolarSystem import SolarSystem
 from Classes.QueryParser import QueryParser
+from Classes.QueryResult import QueryResult
 
 # Global display mode text
 text_mode = "text-mode"
@@ -22,7 +23,8 @@ class QueryParserTest(unittest.TestCase):
         self.dwarf_planet_data = importJsonData("./data/dwarf_planets.json")
         self.the_solar_system = SolarSystem(
             "The Solar System", self.planet_data, self.dwarf_planet_data)
-        self.query = QueryParser(self.the_solar_system, text_mode)
+        self.query_result = QueryResult()
+        self.query = QueryParser(self.the_solar_system, text_mode, self.query_result)
         self.query_list = ["Tell me everything about Saturn?", "How massive is Neptune?", "Is Pluto in the list of planets?", "How many moons does Earth have?", "How far is Earth from the Sun", \
              "List all planets in our solar system.", "Which planet is the largest?", "How many planets are there in our solar system?", "Which planet is the smallest?",]
 

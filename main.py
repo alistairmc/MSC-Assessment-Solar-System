@@ -8,6 +8,7 @@ import sys
 from Functions.importJsonData import *
 from Classes.QueryParser import QueryParser
 from Classes.SolarSystem import SolarSystem
+from Classes.QueryResult import QueryResult
 
 # Global display mode text
 text_mode = "text-mode"
@@ -40,14 +41,12 @@ def main(display_mode):
     the_solar_system = SolarSystem("The Solar System", planet_data , dwarf_planet_data)
     
     # Create the query parser.
-    the_query = QueryParser(the_solar_system, display_mode)
+    the_query_result = QueryResult()
+    the_query = QueryParser(the_solar_system, display_mode, the_query_result)
     
     if display_mode == text_mode:
-        print("Running in text mode.")
-        
         # Main loop
         exit_state = False
-
         while not exit_state:
             use_input = input("Input a question about the planets:") 
             the_query.set_query(use_input)
@@ -60,14 +59,10 @@ def main(display_mode):
                 case "help":
                     print(search_result["msg"])
                 case "no_result":
-                    print(search_result["msg"])
-                
-            
-    elif display_mode == gui_mode:
-        print("Running in GUI mode.")
-        
+                    print(search_result["msg"])   
+    elif display_mode == gui_mode:        
         from Classes.SolarSystemGui import SolarSystemGui
-        solar_system_gui = SolarSystemGui(the_solar_system)
+        solar_system_gui = SolarSystemGui(the_solar_system, the_query)
         solar_system_gui.mainloop()
       
 if __name__ == "__main__":
