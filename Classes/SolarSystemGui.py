@@ -84,20 +84,20 @@ class SolarSystemGui(tk.Tk):
     
     # Render solar system.
     def add_solar_system_panel(self):
-        self.canvas.create_rectangle(25, 25, 1025, 235, outline = self._default_dark_color, fill=self._default_dark_fill_color, width=self._default_line_width, tags=("solar_system_panel", "solar_system_panel_background"))
-        self.canvas.create_text(50, 60, fill=self._default_dark_color, anchor=tk.W, font="Arial 23", text="Planets in our Solar System ", tags=("solar_system_panel", "solar_system_panel_title"))
+        self.canvas.create_rectangle(25, 25, 1025, 235, outline = self._default_dark_color, fill=self._default_dark_fill_color, width=self._default_line_width)
+        self.canvas.create_text(50, 60, fill=self._default_dark_color, anchor=tk.W, font="Arial 23", text="Planets in our Solar System ")
         for planet in self.solar_system.planets:
             self.add_planet(planet.get_relative_planet_canvas_x() ,120 ,planet.get_relative_planet_canvas_diameter(), planet.name)
     
     # Render Footer. 
     def add_footer(self):
-        self.canvas.create_rectangle(25, 700, 1025, 750, outline = self._default_dark_color, fill=self._default_dark_fill_color, width=self._default_line_width, tags=("footer_panel", "footer_panel_background"))
-        self.canvas.create_text(516, 725, fill=self._default_dark_color, font="Arial 12", text="Planets are displayed to scale; distances between Mars, Jupiter, Saturn, and Uranus have been condensed to fit the screen.", tags=("footer_panel", "footer_panel_text"))
+        self.canvas.create_rectangle(25, 700, 1025, 750, outline = self._default_dark_color, fill=self._default_dark_fill_color, width=self._default_line_width)
+        self.canvas.create_text(516, 725, fill=self._default_dark_color, font="Arial 12", text="Planets are displayed to scale; distances between Mars, Jupiter, Saturn, and Uranus have been condensed to fit the screen.")
     
     # Render Query Panel.
     def add_query_input_panel(self):
-        self.canvas.create_rectangle(305, 260, 1025, 320, outline = self._default_dark_color, fill=self._default_dark_fill_color, width=self._default_line_width, tags=("query_input_panel", "query_input_panel_background"))
-        self.canvas.create_text(325, 290, fill=self._default_dark_color, anchor=tk.W, font="Arial 18", text="Type a query:", tags=("query_input_panel", "query_input_header", "query_input_title"))
+        self.canvas.create_rectangle(305, 260, 1025, 320, outline = self._default_dark_color, fill=self._default_dark_fill_color, width=self._default_line_width)
+        self.canvas.create_text(325, 290, fill=self._default_dark_color, anchor=tk.W, font="Arial 18", text="Type a query:")
         # Add User form entry field.
         self._query_input = tk.Entry(self, bg="black", highlightbackground = self._default_dark_color, highlightcolor = self._default_color, foreground=self._default_color, textvariable = self._user_text_input_value, font = ("Arial", 18))
         self._query_input.place(x=440, y=274, width=460)
@@ -107,20 +107,28 @@ class SolarSystemGui(tk.Tk):
     
     #Render Info Panel.
     def add_query_display_panel(self):
-        self.canvas.create_rectangle(305, 345, 1025, 675, outline = self._default_dark_color, fill=self._default_dark_fill_color, width=self._default_line_width, tags=("query_display_panel", "query_display_panel_background"))
-        self.canvas.create_text(325, 360, fill=self._default_dark_color, anchor=tk.NW, font="Arial 15", text="Query result:", tags=("query_display_panel", "query_display_label", "query_display_result"))
-        self.canvas_query_result_text = self.canvas.create_text(425, 360, width=575, fill=self._default_color, anchor=tk.NW, font="Arial 15", text="", tags=("query_display_panel", "query_display_label", "query_display_result"))
-        self.canvas.create_text(325, 450, fill=self._default_dark_color, anchor=tk.NW, font="Arial 15", text="Name:", tags=("query_display_panel", "query_display_lable", "query_display_name"))
+        self.canvas.create_rectangle(305, 345, 1025, 675, outline = self._default_dark_color, fill=self._default_dark_fill_color, width=self._default_line_width)
         
-        self.canvas.create_text(475, 450, fill=self._default_dark_color, anchor=tk.NW, font="Arial 15", text="Type:", tags=("query_display_panel", "query_display_label", "query_display_type"))
-
-        self.canvas.create_text(595, 450, fill=self._default_dark_color, anchor=tk.NW, font="Arial 15", text="Mass:", tags=("query_display_panel", "query_display_label", "query_display_mass"))
-
-        self.canvas.create_text(775, 450, fill=self._default_dark_color, anchor=tk.NW, font="Arial 15", text="Distance from sun:", tags=("query_display_panel", "query_display_label", "query_display_dist_from_sun"))
-
-        self.canvas.create_text(325, 490, fill=self._default_dark_color, anchor=tk.NW, font="Arial 15", text="Description:", tags=("query_display_panel", "query_display_label", "query_display_description"))
+        self.canvas.create_text(325, 360, fill=self._default_dark_color, anchor=tk.NW, font="Arial 15", text="Query result:")
+        self.canvas_query_result_text = self.canvas.create_text(415, 363, width=585, fill=self._default_color, anchor=tk.NW, font="Arial 12", text="")
         
-        self.canvas.create_text(325, 530, fill=self._default_dark_color, anchor=tk.NW, font="Arial 15", text="Moons:", tags=("query_display_panel", "query_display_label", "query_display_moons"))
+        self.canvas.create_text(325, 470, fill=self._default_dark_color, anchor=tk.NW, font="Arial 15", text="Name:")
+        self.canvas_planet_name_text = self.canvas.create_text(375, 473, width=100, fill=self._default_color, anchor=tk.NW, font="Arial 12", text="")
+        
+        self.canvas.create_text(475, 470, fill=self._default_dark_color, anchor=tk.NW, font="Arial 15", text="Type:")
+        self.canvas_planet_type_text = self.canvas.create_text(520, 473, width=90, fill=self._default_color, anchor=tk.NW, font="Arial 12", text="")
+        
+        self.canvas.create_text(610, 470, fill=self._default_dark_color, anchor=tk.NW, font="Arial 15", text="Mass:")
+        self.canvas_planet_mass_text = self.canvas.create_text(660, 473, width=100, fill=self._default_color, anchor=tk.NW, font="Arial 12", text="")
+        
+        self.canvas.create_text(775, 470, fill=self._default_dark_color, anchor=tk.NW, font="Arial 15", text="Distance from sun:")
+        self.canvas_planet_sun_text = self.canvas.create_text(910, 473, width=100, fill=self._default_color, anchor=tk.NW, font="Arial 12", text="")
+        
+        self.canvas.create_text(325, 505, fill=self._default_dark_color, anchor=tk.NW, font="Arial 15", text="Description:")
+        self.canvas_planet_description_text = self.canvas.create_text(410, 508, width=600, fill=self._default_color, anchor=tk.NW, font="Arial 12", text="")
+        
+        self.canvas.create_text(325, 570, fill=self._default_dark_color, anchor=tk.NW, font="Arial 15", text="Moons:")
+        self.canvas_planet_moons_text = self.canvas.create_text(385, 573, width=625, fill=self._default_color, anchor=tk.NW, font="Arial 12", text="")
 
     
     # Rendeer Dwarf Planet Panel.
@@ -142,7 +150,15 @@ class SolarSystemGui(tk.Tk):
             self.canvas.itemconfigure(self.canvas_query_result_text, text=self.query_parser.get_query_result().query_result)
         elif search_result["q_status"] == "no_result" or search_result["q_status"] == "help":
             self.canvas.itemconfigure(self.canvas_query_result_text, text=search_result["msg"])
-       
+        print(self.query_parser.get_query_result())
+        # Clear or set planet info
+        self.canvas.itemconfigure(self.canvas_planet_name_text, text=self.query_parser.get_query_result().name)
+        self.canvas.itemconfigure(self.canvas_planet_type_text, text=self.query_parser.get_query_result().ptyp)
+        self.canvas.itemconfigure(self.canvas_planet_mass_text, text=self.query_parser.get_query_result().mass)
+        self.canvas.itemconfigure(self.canvas_planet_sun_text, text=self.query_parser.get_query_result().distance_from_sun)
+        self.canvas.itemconfigure(self.canvas_planet_description_text, text=self.query_parser.get_query_result().description)
+        self.canvas.itemconfigure(self.canvas_planet_moons_text, text=self.query_parser.get_query_result().moons)
+        
     def query_handler(self):
         self.query_parser.set_query(self._user_text_input_value.get())
         self.query_parser.parse_query()

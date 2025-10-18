@@ -6,7 +6,7 @@ Comments and docstrings created with the help of AI (Cursor).
 """
 class QueryResult:
     
-    def __init__(self, query_result = "", name = "", description = "", mass ="", distance_from_sun = "", moons = "", ptyp = ""):
+    def __init__(self, query_result = "", name = "", description = "", mass = "", distance_from_sun = "", moons = "", ptyp = ""):
         """Initialize a Query Result instance.
 
         Args:
@@ -26,7 +26,7 @@ class QueryResult:
         self.description = description
         self.query_result = query_result   
     
-    def set_query_result(self, query_result = "", name = "", description = "", mass ="", diameter_km = "", distance_from_sun = "", moons = "", ptyp = ""):
+    def set_query_result(self, query_result = "", name = "", description = "", mass = "", distance_from_sun = "", moons = "", ptyp = ""):
         self.name = name
         self.ptyp = ptyp
         self.mass = mass

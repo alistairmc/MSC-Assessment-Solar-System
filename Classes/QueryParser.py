@@ -337,16 +337,19 @@ class QueryParser:
         for ui_word in self._parsed_query["ui_words"]:
             match ui_word.lower():
                 case "help":
+                    self._query_result.set_query_result()
                     tmp_return_item = {
                         "q_status": "help",
                         "msg": "To use this system type a query about a planet, use Exit to quit the application or help for this message."
                     }
                 case "exit":
+                    self._query_result.set_query_result()
                     tmp_return_item = {
                         "q_status": "exit",
                         "msg": "Thanks for using this application, Goodbye!"
                     }
                 case "quit":
+                    self._query_result.set_query_result()
                     tmp_return_item = {
                         "q_status": "exit",
                         "msg": "Thanks for using this application, Goodbye!"

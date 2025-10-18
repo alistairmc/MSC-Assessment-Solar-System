@@ -111,7 +111,7 @@ class Planet:
             "Mass": self.get_formated_mass(),
             "Distance_from_the_sun": self.get_formated_distance_from_sun(),
             "Moons": self.get_formated_moons(),
-            "Description": {self.description},
+            "Description": self.description,
             "query_result": f"The mass of {self.name} is {self.get_formated_mass()}."
         }
         
@@ -131,7 +131,7 @@ class Planet:
             "Mass": self.get_formated_mass(),
             "Distance_from_the_sun": self.get_formated_distance_from_sun(),
             "Moons": self.get_formated_moons(),
-            "Description": {self.description},
+            "Description": self.description,
             "query_result": f"{self.name} is {self.get_formated_distance_from_sun()} from the Sun."
         }
         
@@ -161,7 +161,7 @@ class Planet:
             "Mass": self.get_formated_mass(),
             "Distance_from_the_sun": self.get_formated_distance_from_sun(),
             "Moons": self.get_formated_moons(),
-            "Description": {self.description},
+            "Description": self.description,
             "query_result": tmp_query_result
         }
         
