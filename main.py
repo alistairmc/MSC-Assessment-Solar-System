@@ -64,7 +64,7 @@ def run_application():
     Handles command line arguments and user input to determine display mode,
     then initializes and runs the application.
     """
-    input_mode = DisplayModes.TEXT_MODE
+    input_mode = DisplayModes.GUI_MODE
     # Check for display mode as a param.
     if len(sys.argv) > 1:
         input_param = sys.argv[1]
@@ -72,12 +72,15 @@ def run_application():
         if input_param == DisplayModes.TEXT_MODE or input_param == DisplayModes.GUI_MODE:
             input_mode = input_param
     else:
-        user_input = input(f"Please select a view mode type either {DisplayModes.TEXT_MODE} or {DisplayModes.GUI_MODE}, pressing enter will default to {DisplayModes.TEXT_MODE}: ")
+        user_input = input(f"Please select a view mode type either {DisplayModes.TEXT_MODE} or {DisplayModes.GUI_MODE}, pressing enter will default to {DisplayModes.GUI_MODE}: ")
         # Check input is valid
-        if user_input == DisplayModes.TEXT_MODE or user_input == DisplayModes.GUI_MODE:
-            input_mode = user_input
+        if user_input == DisplayModes.TEXT_MODE or user_input == DisplayModes.GUI_MODE or user_input == "":
+            if user_input == "":
+                input_mode = DisplayModes.GUI_MODE
+            else:
+                input_mode = user_input
         else:
-            user_input = input(f"You typed the mode incorrectly type either {DisplayModes.TEXT_MODE} or {DisplayModes.GUI_MODE}, an incorrect value will default to {DisplayModes.TEXT_MODE}: ")
+            user_input = input(f"You typed the mode incorrectly type either {DisplayModes.TEXT_MODE} or {DisplayModes.GUI_MODE}, an incorrect value will default to {DisplayModes.GUI_MODE}: ")
             # Check input is valid
             if user_input == DisplayModes.TEXT_MODE or user_input == DisplayModes.GUI_MODE:
                 input_mode = user_input

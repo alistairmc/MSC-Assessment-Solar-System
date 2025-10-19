@@ -1,6 +1,6 @@
 # Solar System Information Application
 
-A Python application that provides interactive access to information about planets and dwarf planets in our solar system. The application supports both text-based and graphical user interfaces, with natural language query processing capabilities.
+A Python application that provides interactive access to information about planets and dwarf planets in our solar system. The application supports both text-based and graphical user interfaces, with natural language query processing capabilities. The application starts in GUI mode by default for an enhanced user experience.
 
 ## AI Transparency Scale (AITS) level 2
 AI is used for shaping parts of the activity. This includes initial outlining, concept development, prompting thinking, and/or improving structure/quality of the final output.
@@ -23,13 +23,14 @@ A detailed breakdowm of AITS analysis can be found in AI_Transparency_Analysis.m
 - [How to Use](#how-to-use)
 - [Testing](#testing)
 - [Data Format](#data-format)
+- [Data Sources](#data-sources)
 
 ## Features
 
-- **Dual Interface**: Text-mode console interface and graphical GUI interface
+- **Dual Interface**: Text-mode console interface and graphical GUI interface (GUI mode is default)
 - **Natural Language Queries**: Process natural language questions about planets and dwarf planets
 - **Interactive GUI**: Clickable planet representations with hover effects
-- **Comprehensive Data**: Information about 8 planets and 5 dwarf planets
+- **Comprehensive Data**: Information about 8 planets and 5 dwarf planets (sourced from NASA)
 - **Statistical Analysis**: Find largest/smallest planets and dwarf planets, moon counts, etc.
 - **Extensible Design**: Easy to add new celestial bodies or query types
 
@@ -51,14 +52,20 @@ MSC-Assessment-Solar-System/
 │   └── dwarf_planets.json           # Dwarf planet data (5 dwarf planets)
 ├── tests/                           # Unit tests
 │   ├── data/                        # Test data files
+│   │   ├── broken.json              # Invalid JSON for error testing
+│   │   ├── dwarf_planets.json       # Test dwarf planet data
+│   │   ├── empty.json               # Empty JSON for edge case testing
+│   │   └── planets.json             # Test planet data
 │   ├── test_importJsonData.py       # JSON import tests
 │   ├── test_Planet.py               # Planet model tests
 │   ├── test_QueryParser.py          # Query parser tests
 │   └── test_SolarSystem.py          # Solar system tests
-├── images/                          # GUI assets
 ├── main.py                          # Application entry point
 ├── requirements.txt                 # Python dependencies
-└── README.md                        # This file
+├── LICENSE                          # Project license
+├── README.md                        # This file
+├── AI_Transparency_Analysis.md      # AI transparency documentation
+└── TEST_PLAN.md                     # Testing strategy and plan
 ```
 
 ## Architecture & Design
@@ -133,26 +140,19 @@ MSC-Assessment-Solar-System/
 
 ## How to Run
 
-### Method 1: Interactive Mode (Recommended)
+### Method 1: Default GUI Mode (Recommended)
 ```bash
-python main.py
+python3 main.py
 ```
-The application will prompt you to choose between text-mode or gui-mode.
+The application will start in GUI mode by default. If you want to choose between modes, the application will prompt you to choose between text-mode or gui-mode. Pressing Enter will default to gui-mode.
 
 ### Method 2: Command Line Arguments
 ```bash
+# Run in GUI mode (default)
+python3 main.py gui-mode
+
 # Run in text mode
-python main.py text-mode
-
-# Run in GUI mode
-python main.py gui-mode
-```
-
-### Method 3: Direct Execution
-```bash
-# Make the file executable (Unix/Mac)
-chmod +x main.py
-./main.py
+python3 main.py text-mode
 ```
 
 ## How to Use
@@ -163,7 +163,11 @@ The text mode provides a console-based interface for querying solar system data.
 
 **Starting a session:**
 ```bash
-python main.py text-mode
+# Explicitly start text mode
+python3 main.py text-mode
+
+# Or run without arguments and select text-mode when prompted
+python3 main.py
 ```
 
 **Example queries:**
@@ -192,7 +196,11 @@ The GUI mode provides an interactive graphical interface with visual planet repr
 
 **Starting the GUI:**
 ```bash
-python main.py gui-mode
+# Start GUI mode (default)
+python3 main.py
+
+# Or explicitly specify GUI mode
+python3 main.py gui-mode
 ```
 
 **Interface Layout:**
@@ -246,22 +254,22 @@ The project includes comprehensive unit tests for all major components.
 
 **Run all tests:**
 ```bash
-python -m unittest discover tests
+python3 -m unittest discover tests
 ```
 
 **Run specific test files:**
 ```bash
 # Test planet functionality
-python -m unittest tests.test_Planet
+python3 -m unittest tests.test_Planet
 
 # Test query parser
-python -m unittest tests.test_QueryParser
+python3 -m unittest tests.test_QueryParser
 
 # Test solar system operations
-python -m unittest tests.test_SolarSystem
+python3 -m unittest tests.test_SolarSystem
 
 # Test JSON import functionality
-python -m unittest tests.test_importJsonData
+python3 -m unittest tests.test_importJsonData
 ```
 
 **Test coverage includes:**
@@ -322,6 +330,16 @@ The application uses JSON files for data storage with the following structure:
 - **Distance**: Billion kilometers from the Sun
 - **Diameter**: Kilometers
 - **Moons**: Array of moon names (empty array if no moons)
+
+## Data Sources
+
+The planetary data used in this application is sourced from NASA's official planetary fact sheets and solar system data. The information includes:
+
+- **Planetary masses, diameters, and orbital distances** from NASA's Planetary Fact Sheets
+- **Moon data** from NASA's planetary satellite information
+- **Dwarf planet information** from NASA's solar system exploration data
+
+This ensures the accuracy and reliability of the astronomical data presented in the application.
 
 ---
 
