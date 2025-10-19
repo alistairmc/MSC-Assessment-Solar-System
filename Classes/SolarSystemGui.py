@@ -57,7 +57,7 @@ class SolarSystemGui(tk.Tk):
         self.add_dwarf_planet_panel()
         self.add_query_input_panel()
         self.add_query_display_panel()
-        self.bind_click_events()
+        self.bind_all_events()
         self.add_footer()
         
     def add_planet(self, cx=0, cy=0, d=0, title_text="", color=None, bg_color=None, l_width=None):
@@ -121,7 +121,7 @@ class SolarSystemGui(tk.Tk):
             "label": tmp_dwarf_planet_label
             }
         return dwarf_planet_item
-    
+
     def add_solar_system_panel(self):
         """Render the main solar system panel with planets."""
         self.canvas.create_rectangle(
@@ -135,14 +135,20 @@ class SolarSystemGui(tk.Tk):
                 planet.get_relative_planet_canvas_x(), 120,
                 planet.get_relative_planet_canvas_diameter(), planet.name))
 
-    def bind_click_events(self):
-        """Bind click events to planets and dwarf planets for user interaction."""
+    def bind_all_events(self):
+        """Bind all events to clickable objects for user interaction."""
         for planet in self._planets_gfx:
             self.canvas.tag_bind(planet["planet"], '<Button-1>', self.object_clicked_handler)
             self.canvas.tag_bind(planet["label"], '<Button-1>', self.object_clicked_handler)
+            self.canvas.tag_bind(planet["planet"], '<Enter>', self.on_hover_enter_handler)
+            self.canvas.tag_bind(planet["label"], '<Enter>', self.on_hover_enter_handler)
+            self.canvas.tag_bind(planet["planet"], '<Leave>', self.on_hover_leave_handler)
+            self.canvas.tag_bind(planet["label"], '<Leave>', self.on_hover_leave_handler)
         for dwarf_planet in self._dwarf_planets_gfx:
             self.canvas.tag_bind(dwarf_planet["label"], '<Button-1>', self.object_clicked_handler)
-    
+            self.canvas.tag_bind(dwarf_planet["label"], '<Enter>', self.on_hover_enter_handler)
+            self.canvas.tag_bind(dwarf_planet["label"], '<Leave>', self.on_hover_leave_handler)
+
     def set_active_planet_gfx(self, planet_name=""):
         """Set active planet icon and reset others.
         
@@ -153,7 +159,7 @@ class SolarSystemGui(tk.Tk):
             if planet["name"] == planet_name:
                 self.canvas.itemconfigure(planet["planet"], fill = self._default_light_fill_color, outline = self._default_light_color)
                 self.canvas.itemconfigure(planet["label"], fill = self._default_light_color)
-            else: 
+            else:
                 self.canvas.itemconfigure(planet["planet"], fill = self._default_fill_color, outline = self._default_color)
                 self.canvas.itemconfigure(planet["label"], fill = self._default_color)
     
@@ -166,7 +172,7 @@ class SolarSystemGui(tk.Tk):
         for dwarf_planet in self._dwarf_planets_gfx:
             if dwarf_planet["name"] == dwarf_planet_name:
                 self.canvas.itemconfigure(dwarf_planet["label"], fill = self._default_light_color)
-            else: 
+            else:
                 self.canvas.itemconfigure(dwarf_planet["label"], fill = self._default_color)
                 
     def add_footer(self):
@@ -187,7 +193,7 @@ class SolarSystemGui(tk.Tk):
         self._query_input = tk.Entry(self, bg="black", highlightbackground = self._default_dark_color, highlightcolor = self._default_color, foreground=self._default_color, textvariable = self._user_text_input_value, font = ("Arial", 18))
         self._query_input.place(x=440, y=274, width=460)
         # Add query submit button ( Wanted to style this but there is a bug for Mac so just leaving stock).
-        self._query_button = tk.Button( text="Search", font = ("Arial", 18), command=self.query_handler )
+        self._query_button = tk.Button( text="Search", font = ("Arial", 18), command=self.query_handler, cursor="hand2" )
         self._query_button.place(x=910, y=274)
         # Bind the enter key
         self.bind('<Return>', self.enter_key_handler)
@@ -262,14 +268,22 @@ class SolarSystemGui(tk.Tk):
             _event: Tkinter event object (unused).
         """
         self.query_handler()
-            
-    def object_clicked_handler(self, event):
+
+    def on_hover_enter_handler(self, _event):
+        """Handle hover enter event for clickable objects."""
+        self.canvas.config(cursor="hand2")
+
+    def on_hover_leave_handler(self, _event):
+        """Handle hover leave event for clickable objects."""
+        self.canvas.config(cursor="")
+
+    def object_clicked_handler(self, _event):
         """Handle clicks on planets or dwarf planets.
         
         Args:
-            event: Tkinter event object containing click coordinates.
+            _event: Tkinter event object containing click coordinates.
         """
-        clicked_item = self.canvas.find_closest(event.x, event.y)
+        clicked_item = self.canvas.find_closest(_event.x, _event.y)
         clicked_tags = self.canvas.gettags(clicked_item)
         clicked_planet = list(set(clicked_tags) & set(self.query_parser.get_solar_system().get_list_of_planet_names()))
         clicked_dwarf_planet = list(set(clicked_tags) & set(self.query_parser.get_solar_system().get_list_of_dwarf_planet_names()))
