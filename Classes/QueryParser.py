@@ -226,14 +226,24 @@ class QueryParser:
     def _render_sun_message(self):
         """Print a hint when the query refers to the Sun without specifics."""
         tmp_output_text = DefaultMessages.SUN_MESSAGE
-        self._query_result.set_query_result(tmp_output_text) 
-        print(tmp_output_text) 
+        if self._display_mode == DisplayModes.TEXT_MODE:
+            self._query_result.set_query_result(tmp_output_text) 
+            print(tmp_output_text)
+            return True
+        # In GUI mode, just set the message without additional planet data
+        self._query_result.set_query_result(tmp_output_text)
+        return True 
         
     def _render_number_planets(self):
         """Print the counts of planets and dwarf planets in the system."""
         tmp_output_text = f"There are {self._query_solar_system.get_number_of_planets()} planets and {self._query_solar_system.get_number_of_dwarf_planets()} dwarf planets"
-        self._query_result.set_query_result(tmp_output_text) 
-        print(tmp_output_text) 
+        if self._display_mode == DisplayModes.TEXT_MODE:
+            self._query_result.set_query_result(tmp_output_text) 
+            print(tmp_output_text)
+            return True
+        # In GUI mode, just set the message without additional planet data
+        self._query_result.set_query_result(tmp_output_text)
+        return True 
     
     def _render_largest_planet(self):
         """Print the largest planet in the system"""
@@ -363,8 +373,12 @@ class QueryParser:
         dwarf_planets_text = ', '.join(dwarf_planet_names)
         
         tmp_output_text = f"Planets: {planets_text}\nDwarf planets: {dwarf_planets_text}"
+        if self._display_mode == DisplayModes.TEXT_MODE:
+            self._query_result.set_query_result(tmp_output_text)
+            print(tmp_output_text)
+            return True
+        # In GUI mode, just set the message without additional planet data
         self._query_result.set_query_result(tmp_output_text)
-        print(tmp_output_text)
         return True
     
     def _process_ui_commands(self):

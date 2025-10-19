@@ -142,14 +142,14 @@ class Planet:
             
         return return_val 
     
-    def render_number_of_moons_with_name_list(self, _display_mode):
+    def render_number_of_moons_with_name_list(self, display_mode):
         """Print the number of moons and, if present, their names.
 
         Produces grammatically correct output for zero, one, or multiple moons.
         In text-mode prints values and returns dict, gui-mode just returns dict
         
         Args:
-            _display_mode (str): Display mode ("text-mode" or "gui-mode") - unused in this method.
+            display_mode (str): Display mode ("text-mode" or "gui-mode").
         """
         num_moons = self.get_number_of_moons()
         tmp_query_result = ""
@@ -170,8 +170,11 @@ class Planet:
             "query_result": tmp_query_result
         }
         
+        if display_mode == DisplayModes.TEXT_MODE:
+            print(tmp_query_result)
+            
         return return_val      
-        
+
     def get_relative_planet_canvas_x(self):
         """Calculates the relative x position for display on canvas.
 
