@@ -233,7 +233,6 @@ python main.py gui-mode
 
 **List Queries:**
 - `"List all planets"` - Show all planet names
-- `"Show me dwarf planets"` - List all dwarf planets
 - `"What planets are there?"` - Display planet list
 
 **Distance Queries:**

@@ -351,12 +351,18 @@ class QueryParser:
         return True
     
     def _render_combined_planet_list(self):
-        """Print list of all planets and dwarf planets.
+        """Print list of all planets and dwarf planets with clear separation.
 
         Returns:
             bool: True.
         """
-        tmp_output_text = self._query_solar_system.get_formatted_list_of_all_planet_and_dwarf_planet_names()
+        planet_names = self._query_solar_system.get_list_of_planet_names()
+        dwarf_planet_names = self._query_solar_system.get_list_of_dwarf_planet_names()
+        
+        planets_text = ', '.join(planet_names)
+        dwarf_planets_text = ', '.join(dwarf_planet_names)
+        
+        tmp_output_text = f"Planets: {planets_text}\nDwarf planets: {dwarf_planets_text}"
         self._query_result.set_query_result(tmp_output_text)
         print(tmp_output_text)
         return True
@@ -464,6 +470,10 @@ class QueryParser:
                 self._render_number_planets()
                 return {"q_status": QueryStatus.RESULT, "msg": "_render_number_planets()"}
             if query_planet_present and query_word_count and query_word_all_prop:
+                self._render_combined_planet_list()
+                return {"q_status": QueryStatus.RESULT, "msg": "_render_combined_planet_list()"}
+            # Handle general planet queries like "What planets are there" without specific list keywords
+            if query_planet_present and not query_word_smallest and not query_word_largest and not query_dwarf_planet_present:
                 self._render_combined_planet_list()
                 return {"q_status": QueryStatus.RESULT, "msg": "_render_combined_planet_list()"}
             
