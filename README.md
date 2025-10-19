@@ -231,7 +231,6 @@ python main.py gui-mode
 **Moon Queries:**
 - `"How many moons does Saturn have?"` - Get Saturn's moon count
 - `"What moons does Mars have?"` - List Mars' moons
-- `"Which planet has the most moons?"` - Find planet with most moons
 
 **List Queries:**
 - `"List all planets"` - Show all planet names
@@ -239,7 +238,6 @@ python main.py gui-mode
 
 **Distance Queries:**
 - `"How far is Neptune from the sun?"` - Get Neptune's distance
-- `"Which planet is closest to the sun?"` - Find innermost planet
 - `"Distance of Mars from sun"` - Get Mars' orbital distance
 
 ## Testing
@@ -276,16 +274,12 @@ python -m unittest tests.test_importJsonData
 **Testing improvements with more time:**
 - **Performance testing**: Benchmark query processing with large datasets and complex queries
 - **Memory profiling**: Monitor memory usage during extended operations and large result sets
-- **Concurrency testing**: Test thread safety for potential multi-user scenarios
 - **User acceptance testing**: Validate against real-world query patterns and user workflows
-- **Load testing**: Simulate high-volume query processing to identify bottlenecks
 - **Cross-platform testing**: Ensure compatibility across different operating systems and Python versions
 - **Accessibility testing**: Verify GUI accessibility features and keyboard navigation
 - **Regression testing**: Maintain a comprehensive test suite for known bug scenarios
-- **API testing**: If extended to web services, add comprehensive API endpoint testing
 - **Visual testing**: Automated GUI screenshot comparison for UI consistency
-- **Database testing**: If data storage is added, include database integration and migration tests
-- **Security testing**: Input validation, SQL injection prevention, and data sanitization tests
+- **Security testing**: Input validation and data sanitization tests
 
 ## Data Format
 
