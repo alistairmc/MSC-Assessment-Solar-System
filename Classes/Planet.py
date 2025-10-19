@@ -19,7 +19,7 @@ class Planet:
     - ptyp (str | list[str]): Body type, e.g. "planet" or "dwarf planet".
     """
     
-    def __init__(self, name, description, mass, diameter_km, distance_from_sun, moons, ptyp = None, selected = False):
+    def __init__(self, name, description, mass, diameter_km, distance_from_sun, moons, ptyp=None, selected=False):
         """Initialize a Planet instance.
 
         Args:

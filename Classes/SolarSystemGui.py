@@ -1,7 +1,10 @@
 """UI helpers for drawing simple solar system shapes on a Tk canvas.
 Comments and docstrings created with the help of AI (Cursor).
 """
-# inspired by https://tkdocs.com/tutorial/canvas.html and https://www.pythonguis.com/tutorials/create-gui-tkinter/ and https://www.hashbangcode.com/article/using-events-tkinter-canvas-elements-python
+# inspired by:
+# https://tkdocs.com/tutorial/canvas.html
+# https://www.pythonguis.com/tutorials/create-gui-tkinter/
+# https://www.hashbangcode.com/article/using-events-tkinter-canvas-elements-python
 import sys
 import tkinter as tk
 
@@ -39,7 +42,8 @@ class SolarSystemGui(tk.Tk):
         self.resizable(False, False)
         
         # Fixed size 12x12 grid config.
-        self.columnconfigure(1, weight=1, minsize=self.ui_width) # https://www.reddit.com/r/learnpython/comments/1aye2oz/tkinter_grid_layout_and_rowcolumn_configuring/
+        # https://www.reddit.com/r/learnpython/comments/1aye2oz/tkinter_grid_layout_and_rowcolumn_configuring/
+        self.columnconfigure(1, weight=1, minsize=self.ui_width)
         self.rowconfigure(1, weight=1, minsize=self.ui_height)
         
         # Setup Canvas.
@@ -55,7 +59,7 @@ class SolarSystemGui(tk.Tk):
         self.bind_click_events()
         self.add_footer()
         
-    def add_planet(self, cx = 0, cy = 0, d = 0, title_text = "", color = None, bg_color = None, l_width = None):
+    def add_planet(self, cx=0, cy=0, d=0, title_text="", color=None, bg_color=None, l_width=None):
         """Draw circle on the canvas.
 
         Args:
@@ -82,8 +86,12 @@ class SolarSystemGui(tk.Tk):
         title_x = cx
         title_y = cy + (d / 2) + 15
     
-        tmp_planet = self.canvas.create_oval(x1, y1, x2, y2, outline = color, fill = bg_color, width = l_width, tags=("click_target", title_text))
-        tmp_planet_label = self.canvas.create_text(title_x, title_y, fill=color, font="Arial 15", text=title_text.title(), tags=("click_target", title_text))
+        tmp_planet = self.canvas.create_oval(
+            x1, y1, x2, y2, outline=color, fill=bg_color, width=l_width,
+            tags=("click_target", title_text))
+        tmp_planet_label = self.canvas.create_text(
+            title_x, title_y, fill=color, font="Arial 15",
+            text=title_text.title(), tags=("click_target", title_text))
         planet_item = {
             "name": title_text,
             "planet": tmp_planet, 
@@ -103,7 +111,10 @@ class SolarSystemGui(tk.Tk):
         Returns:
             dict: Dictionary containing the dwarf planet name and label reference.
         """
-        tmp_dwarf_planet_label = self.canvas.create_text(dwarf_planet_x, dwarf_planet_y, width=200, fill=self._default_color, anchor=tk.W, font="Arial 18", text=dwarf_planet_name.title(), tags=("click_target", dwarf_planet_name.title()))
+        tmp_dwarf_planet_label = self.canvas.create_text(
+            dwarf_planet_x, dwarf_planet_y, width=200, fill=self._default_color,
+            anchor=tk.W, font="Arial 18", text=dwarf_planet_name.title(),
+            tags=("click_target", dwarf_planet_name.title()))
         dwarf_planet_item = {
             "name": dwarf_planet_name,
             "label": tmp_dwarf_planet_label
@@ -112,10 +123,16 @@ class SolarSystemGui(tk.Tk):
     
     def add_solar_system_panel(self):
         """Render the main solar system panel with planets."""
-        self.canvas.create_rectangle(25, 25, 1025, 235, outline = self._default_dark_color, fill=self._default_dark_fill_color, width=self._default_line_width)
-        self.canvas.create_text(50, 60, fill=self._default_dark_color, anchor=tk.W, font="Arial 23", text="Planets in our Solar System ")
+        self.canvas.create_rectangle(
+            25, 25, 1025, 235, outline=self._default_dark_color,
+            fill=self._default_dark_fill_color, width=self._default_line_width)
+        self.canvas.create_text(
+            50, 60, fill=self._default_dark_color, anchor=tk.W, font="Arial 23",
+            text="Planets in our Solar System ")
         for planet in self.solar_system.planets:
-            self._planets_gfx.append(self.add_planet(planet.get_relative_planet_canvas_x() ,120 ,planet.get_relative_planet_canvas_diameter(), planet.name))
+            self._planets_gfx.append(self.add_planet(
+                planet.get_relative_planet_canvas_x(), 120,
+                planet.get_relative_planet_canvas_diameter(), planet.name))
 
     def bind_click_events(self):
         """Bind click events to planets and dwarf planets for user interaction."""
@@ -125,7 +142,7 @@ class SolarSystemGui(tk.Tk):
         for dwarf_planet in self._dwarf_planets_gfx:
             self.canvas.tag_bind(dwarf_planet["label"], '<Button-1>', self.object_clicked_handler)
     
-    def set_active_planet_gfx(self, planet_name = ""):
+    def set_active_planet_gfx(self, planet_name=""):
         """Set active planet icon and reset others.
         
         Args:
@@ -139,7 +156,7 @@ class SolarSystemGui(tk.Tk):
                 self.canvas.itemconfigure(planet["planet"], fill = self._default_fill_color, outline = self._default_color)
                 self.canvas.itemconfigure(planet["label"], fill = self._default_color)
     
-    def set_active_dwarf_planet_gfx(self, dwarf_planet_name = ""):
+    def set_active_dwarf_planet_gfx(self, dwarf_planet_name=""):
         """Set active dwarf planet icon and reset others.
         
         Args:
@@ -153,8 +170,13 @@ class SolarSystemGui(tk.Tk):
                 
     def add_footer(self):
         """Render the footer panel with scale information."""
-        self.canvas.create_rectangle(25, 700, 1025, 750, outline = self._default_dark_color, fill=self._default_dark_fill_color, width=self._default_line_width)
-        self.canvas.create_text(516, 725, fill=self._default_dark_color, font="Arial 12", text="Planets are displayed to scale; distances between Mars, Jupiter, Saturn, and Uranus have been condensed to fit the screen.")
+        self.canvas.create_rectangle(
+            25, 700, 1025, 750, outline=self._default_dark_color,
+            fill=self._default_dark_fill_color, width=self._default_line_width)
+        self.canvas.create_text(
+            516, 725, fill=self._default_dark_color, font="Arial 12",
+            text="Planets are displayed to scale; distances between Mars, Jupiter, "
+                 "Saturn, and Uranus have been condensed to fit the screen.")
     
     def add_query_input_panel(self):
         """Render the query input panel with text field and search button."""

@@ -15,7 +15,7 @@ class SolarSystem:
     - planets (list[Planet]): Loaded list of planets.
     - dwarf_planets (list[Planet]): Loaded list of dwarf planets.
     """
-    def __populatePlanets(self, planets, ptyp):
+    def __populate_planets(self, planets, ptyp):
         """Create 'Planet' objects from raw dictionaries.
         
         Private helper method to convert raw planet data dictionaries
@@ -30,10 +30,13 @@ class SolarSystem:
         """
         return_planets = []
         for planet in planets:
-            return_planets.append(Planet(planet["name"], planet["description"], planet["mass"], planet["diameter_km"], planet["distance_from_sun"], planet["moons"], ptyp))    
+            return_planets.append(Planet(
+                planet["name"], planet["description"], planet["mass"],
+                planet["diameter_km"], planet["distance_from_sun"],
+                planet["moons"], ptyp))
         return return_planets
         
-    def __init__(self, name, planet_data = None, dwarf_planet_data = None):
+    def __init__(self, name, planet_data=None, dwarf_planet_data=None):
         """Initialize a SolarSystem.
 
         Args:
@@ -44,8 +47,8 @@ class SolarSystem:
         self.name = name
         planet_data = planet_data if planet_data is not None else {"planets": []}
         dwarf_planet_data = dwarf_planet_data if dwarf_planet_data is not None else {"dwarfPlanets": []}
-        self.planets = self.__populatePlanets(planet_data["planets"], "planet")
-        self.dwarf_planets = self.__populatePlanets(dwarf_planet_data["dwarfPlanets"], "dwarf planet")
+        self.planets = self.__populate_planets(planet_data["planets"], "planet")
+        self.dwarf_planets = self.__populate_planets(dwarf_planet_data["dwarfPlanets"], "dwarf planet")
     
     def get_number_of_planets(self):
         """Return the number of planets."""
@@ -80,7 +83,9 @@ class SolarSystem:
         Returns:
             Dwarf Planet | None: Matched dwarf planet or None if not found.
         """
-        searched_dwarf_planet = [dwarf_planet for dwarf_planet in self.dwarf_planets if dwarf_planet.name == dwarf_planet_name.title()]
+        searched_dwarf_planet = [
+            dwarf_planet for dwarf_planet in self.dwarf_planets
+            if dwarf_planet.name == dwarf_planet_name.title()]
         if not searched_dwarf_planet:
             return_value = None
         else:
@@ -96,9 +101,13 @@ class SolarSystem:
         Returns:
             Planet | None: Matched planet or dwarf planet or None if not found.
         """
-        searched_any_type_planet = [planet for planet in self.planets if planet.name == any_type_planet_name.title()]
+        searched_any_type_planet = [
+            planet for planet in self.planets
+            if planet.name == any_type_planet_name.title()]
         if not searched_any_type_planet:
-            searched_any_type_planet = [dwarf_planet for dwarf_planet in self.dwarf_planets if dwarf_planet.name == any_type_planet_name.title()]
+            searched_any_type_planet = [
+                dwarf_planet for dwarf_planet in self.dwarf_planets
+                if dwarf_planet.name == any_type_planet_name.title()]
         
         if not searched_any_type_planet:
             return_value = None
@@ -120,7 +129,8 @@ class SolarSystem:
             Planet | None: Matched planet or dwarf planet or None if not found.
         """
         tmp_dict = self.get_dictionary_of_all_planet_and_dwarf_planet_names_with_mass()
-        min_key = min(tmp_dict, key=tmp_dict.get) #https://www.projectpro.io/recipes/find-maximum-and-minimum-values-in-matrix#mcetoc_1hous19n28
+        # https://www.projectpro.io/recipes/find-maximum-and-minimum-values-in-matrix
+        min_key = min(tmp_dict, key=tmp_dict.get)
         return self.get_any_planet_type_by_name(min_key)
         
     def get_largest_planet(self):
@@ -130,7 +140,8 @@ class SolarSystem:
             Planet | None: Matched planet or dwarf planet or None if not found.
         """
         tmp_dict = self.get_dictionary_of_all_planet_and_dwarf_planet_names_with_mass()
-        max_key = max(tmp_dict, key=tmp_dict.get) #https://www.projectpro.io/recipes/find-maximum-and-minimum-values-in-matrix#mcetoc_1hous19n28
+        # https://www.projectpro.io/recipes/find-maximum-and-minimum-values-in-matrix
+        max_key = max(tmp_dict, key=tmp_dict.get)
         return self.get_any_planet_type_by_name(max_key)
 
     def get_list_of_dwarf_planet_names(self):
@@ -161,7 +172,7 @@ class SolarSystem:
         return ', '.join(self.get_list_of_all_planet_and_dwarf_planet_names())
 
     def get_dictionary_of_all_planet_and_dwarf_planet_names_with_mass(self):
-        """Return a combined dictionary of all planet and dwarf planet names with mass as a key : value pair."""
+        """Return a combined dictionary of all planet and dwarf planet names with mass as key:value pair."""
         all_dict = {}
         for planet in self.planets:
             all_dict.update({ planet.name : planet.mass })
