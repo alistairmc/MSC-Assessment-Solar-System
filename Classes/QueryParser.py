@@ -501,7 +501,18 @@ class QueryParser:
 
         # Exactly one body with parameters.
         if p_dp_m_s_count == 1 and (datp_count >= 1 or query_word_count >= 1):
-            # Data properties first.
+            # Question words like membership in planets list (check first).
+            if len(question_words) >= 1 and "Planets" in question_words:
+                if query_bodies[0] in self._planet_list:
+                    self._render_in_planet_list(query_bodies[0])
+                    return {"q_status": QueryStatus.RESULT, "msg": f"_render_in_planet_list({query_bodies[0]})"}
+                if query_bodies[0] in self._dwarf_planet_list:
+                    self._render_in_dwarf_planet_list(query_bodies[0])
+                    return {"q_status": QueryStatus.RESULT, "msg": f"_render_in_dwarf_planet_list({query_bodies[0]})"}
+                self._render_not_in_either_list(query_bodies[0])
+                return {"q_status": QueryStatus.RESULT, "msg": f"_render_not_in_either_list({query_bodies[0]})"}
+
+            # Data properties (check after membership questions).
             if len(data_properties) >= 1:
                 for tmp_property in data_properties:
                     if tmp_property in self._data_properties_everything_words:
@@ -513,17 +524,6 @@ class QueryParser:
                     if tmp_property in self._moons_direct_alt_words:
                         self._render_single_moons_result(query_bodies[0])
                         return {"q_status": QueryStatus.RESULT, "msg": f"_render_single_moons_result({query_bodies[0]})"}
-
-            # Question words like membership in planets list.
-            if len(question_words) >= 1 and "Planets" in question_words:
-                if query_bodies[0] in self._planet_list:
-                    self._render_in_planet_list(query_bodies[0])
-                    return {"q_status": QueryStatus.RESULT, "msg": f"_render_in_planet_list({query_bodies[0]})"}
-                if query_bodies[0] in self._dwarf_planet_list:
-                    self._render_in_dwarf_planet_list(query_bodies[0])
-                    return {"q_status": QueryStatus.RESULT, "msg": f"_render_in_dwarf_planet_list({query_bodies[0]})"}
-                self._render_not_in_either_list(query_bodies[0])
-                return {"q_status": QueryStatus.RESULT, "msg": f"_render_not_in_either_list({query_bodies[0]})"}
 
         # Fallback.
         return self._default_return_item
