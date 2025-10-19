@@ -174,7 +174,7 @@ python main.py text-mode
 - `"Tell me about Mars"` - Returns detailed Mars information
 - `"How many moons does Jupiter have?"` - Returns moon count and names
 - `"List all planets"` - Returns all planet names
-- `"help"` - Shows available commands
+- `"help"` - Shows help message
 - `"exit"` or `"quit"` - Exits the application
 
 **Supported query types:**
@@ -183,8 +183,8 @@ python main.py text-mode
 - **Dwarf planet queries**: "smallest dwarf planet", "largest dwarf planet"
 - **List queries**: "list all planets", "show me planets"
 - **Moon queries**: "moons of [planet]", "how many moons"
-- **Mass queries**: "mass of [planet]", "heaviest planet"
-- **Distance queries**: "distance from sun", "closest to sun"
+- **Mass queries**: "mass of [planet]"
+- **Distance queries**: "distance from sun", "how far is planet from sun"
 
 ### GUI Mode Interface
 

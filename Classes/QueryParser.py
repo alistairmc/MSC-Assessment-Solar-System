@@ -452,8 +452,8 @@ class QueryParser:
         if not self._parsed_query["status"] or (p_dp_m_s_count == 0 and query_word_count == 0 and datp_count == 0):
             return self._default_return_item
 
-        # Combine planets and dwarf_planets into one list.
-        query_bodies = planets + dwarf_planets
+        # Combine planets, dwarf_planets, and moons into one list.
+        query_bodies = planets + dwarf_planets + moons
 
         # No specific query_bodies but question about the solar system (largest/smallest/count).
         if p_dp_m_s_count == 0 and query_word_count >= 1:
@@ -513,6 +513,12 @@ class QueryParser:
             self._render_single_full_result(query_bodies[0])
             return {"q_status": QueryStatus.RESULT, "msg": f"_render_single_full_result({query_bodies[0]})"}
 
+        # Handle the specific case where "moon" is treated as a generic term, not a specific moon name
+        if (len(moons) == 1 and moons[0] == "Moon" and 
+            len(planets) == 0 and len(dwarf_planets) == 0 and 
+            any(word.lower() == "moon" for word in self._query_list)):
+            return self._default_return_item
+
         # Exactly one body with parameters.
         if p_dp_m_s_count == 1 and (datp_count >= 1 or query_word_count >= 1):
             # Question words like membership in planets list (check first).
@@ -538,6 +544,14 @@ class QueryParser:
                     if tmp_property in self._moons_direct_alt_words:
                         self._render_single_moons_result(query_bodies[0])
                         return {"q_status": QueryStatus.RESULT, "msg": f"_render_single_moons_result({query_bodies[0]})"}
+
+        # Handle queries with moons but no planets/dwarf planets specified
+        if len(moons) >= 1 and len(planets) == 0 and len(dwarf_planets) == 0:
+            return self._default_return_item
+        
+        # Handle queries with data properties but no specific celestial body (ambiguous queries)
+        if p_dp_m_s_count == 0 and datp_count >= 1:
+            return self._default_return_item
 
         # Fallback.
         return self._default_return_item
