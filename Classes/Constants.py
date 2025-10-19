@@ -52,6 +52,9 @@ class QueryKeywords:
     # Solar system words
     SOLAR_SYSTEM_WORDS = ["Planets", "planets", "Planet", "planet"]
     
+    # Dwarf planet words
+    DWARF_PLANET_WORDS = ["Dwarf", "dwarf"]
+    
     # Size comparison words
     LARGEST_WORDS = ["Largest", "largest", "Biggest", "biggest"]
     SMALLEST_WORDS = ["Smallest", "smallest", "littlest", "littlest"]

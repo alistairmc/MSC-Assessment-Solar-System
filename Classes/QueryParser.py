@@ -50,12 +50,13 @@ class QueryParser:
         self._planet_direct_alt_words = QueryKeywords.PLANET_WORDS
         self._moons_direct_alt_words = QueryKeywords.MOON_WORDS
         self._solar_system_alt_words = QueryKeywords.SOLAR_SYSTEM_WORDS
+        self._dwarf_planet_alt_words = QueryKeywords.DWARF_PLANET_WORDS
         self._solar_system_mass_large_words = QueryKeywords.LARGEST_WORDS
         self._solar_system_mass_small_words = QueryKeywords.SMALLEST_WORDS
         self._sun_alt_words = QueryKeywords.DISTANCE_WORDS
         self._data_properties_everything_words = QueryKeywords.EVERYTHING_WORDS
         self._data_properties = QueryKeywords.MOON_WORDS + self._mass_direct_alt_words + self._data_properties_everything_words
-        self._question_words = ["Which", "which"] + self._planet_direct_alt_words + self._moons_direct_alt_words + self._solar_system_alt_words + self._solar_system_mass_large_words + self._solar_system_mass_small_words + self._sun_alt_words
+        self._question_words = ["Which", "which"] + self._planet_direct_alt_words + self._moons_direct_alt_words + self._solar_system_alt_words + self._dwarf_planet_alt_words + self._solar_system_mass_large_words + self._solar_system_mass_small_words + self._sun_alt_words
         self._ui_words = UICommands.ALL_COMMANDS
         self._parsed_query = {
                     "status": True,
@@ -254,6 +255,26 @@ class QueryParser:
         self._query_result.set_query_result(f"{render_result["Name"]} is the smallest planet. {render_result["query_result"]}", render_result["Name"], render_result["Description"], render_result["Mass"], render_result["Distance_from_the_sun"], render_result["Moons"], render_result["Type"])  
         return True
     
+    def _render_smallest_dwarf_planet(self):
+        """Print the smallest dwarf planet in the system"""
+        smallest_dwarf_planet = self._query_solar_system.get_smallest_dwarf_planet()
+        if not smallest_dwarf_planet:
+            self._query_result.set_query_result(self._default_return_item_txt) 
+            return False
+        render_result = smallest_dwarf_planet.render_mass(self._display_mode)
+        self._query_result.set_query_result(f"{render_result["Name"]} is the smallest dwarf planet. {render_result["query_result"]}", render_result["Name"], render_result["Description"], render_result["Mass"], render_result["Distance_from_the_sun"], render_result["Moons"], render_result["Type"])  
+        return True
+    
+    def _render_largest_dwarf_planet(self):
+        """Print the largest dwarf planet in the system"""
+        largest_dwarf_planet = self._query_solar_system.get_largest_dwarf_planet()
+        if not largest_dwarf_planet:
+            self._query_result.set_query_result(self._default_return_item_txt) 
+            return False
+        render_result = largest_dwarf_planet.render_mass(self._display_mode)
+        self._query_result.set_query_result(f"{render_result["Name"]} is the largest dwarf planet. {render_result["query_result"]}", render_result["Name"], render_result["Description"], render_result["Mass"], render_result["Distance_from_the_sun"], render_result["Moons"], render_result["Type"])  
+        return True
+    
     def _render_in_planet_list(self, the_planet):
         """Print whether `the_planet` is in the planet list.
 
@@ -418,15 +439,25 @@ class QueryParser:
         if p_dp_m_s_count == 0 and query_word_count >= 1:
             # Calculate word lists.
             query_planet_present = any(q in self._solar_system_alt_words for q in question_words) # List comprehension https://www.geeksforgeeks.org/python/python-list-comprehension/
+            query_dwarf_planet_present = any(q in self._dwarf_planet_alt_words for q in question_words) # List comprehension https://www.geeksforgeeks.org/python/python-list-comprehension/
             query_word_smallest = any(q in self._solar_system_mass_small_words for q in question_words) # List comprehension https://www.geeksforgeeks.org/python/python-list-comprehension/
             query_word_largest = any(q in self._solar_system_mass_large_words for q in question_words) # List comprehension https://www.geeksforgeeks.org/python/python-list-comprehension/
             query_word_count = any(q in self._planet_direct_alt_words for q in question_words) # List comprehension https://www.geeksforgeeks.org/python/python-list-comprehension/
             query_word_all_prop = any(q in self._data_properties_everything_words for q in data_properties) # List comprehension https://www.geeksforgeeks.org/python/python-list-comprehension/
     
-            if query_planet_present and query_word_largest and not query_word_count:
+            # Handle dwarf planet specific queries
+            if query_dwarf_planet_present and query_word_largest and not query_word_count:
+                self._render_largest_dwarf_planet()
+                return {"q_status": QueryStatus.RESULT, "msg": "_render_largest_dwarf_planet()"}
+            if query_dwarf_planet_present and query_word_smallest and not query_word_count:
+                self._render_smallest_dwarf_planet()
+                return {"q_status": QueryStatus.RESULT, "msg": "_render_smallest_dwarf_planet()"}
+            
+            # Handle planet specific queries (excluding dwarf planets)
+            if query_planet_present and query_word_largest and not query_word_count and not query_dwarf_planet_present:
                 self._render_largest_planet()
                 return {"q_status": QueryStatus.RESULT, "msg": "_render_largest_planet()"}
-            if query_planet_present and query_word_smallest and not query_word_count:
+            if query_planet_present and query_word_smallest and not query_word_count and not query_dwarf_planet_present:
                 self._render_smallest_planet()
                 return {"q_status": QueryStatus.RESULT, "msg": "_render_smallest_planet()"}
             if query_planet_present and query_word_count and not query_word_all_prop:
