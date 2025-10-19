@@ -26,10 +26,11 @@ class Planet:
             name (str): Name of the body.
             description (str): Short textual description.
             mass (float): Mass value expressed in 10^24 kg.
+            diameter_km (float): Diameter in kilometers.
             distance_from_sun (float): Distance from the Sun in billion km.
             moons (list[str]): List of moon names.
             ptyp (str | list[str]): Body type label(s).
-            selected: (bool) gui selected or not.
+            selected (bool): GUI selected state (default: False).
         """
         self.name = name
         self.description = description
@@ -116,7 +117,7 @@ class Planet:
         }
         
         if display_mode == "text-mode":
-            print({return_val["query_result"]})
+            print(return_val["query_result"])
         
         return return_val 
     
@@ -136,15 +137,18 @@ class Planet:
         }
         
         if display_mode == "text-mode":
-            print({return_val["query_result"]})
+            print(return_val["query_result"])
             
         return return_val 
     
-    def render_number_of_moons_with_name_list(self, display_mode):
+    def render_number_of_moons_with_name_list(self, _display_mode):
         """Print the number of moons and, if present, their names.
 
         Produces grammatically correct output for zero, one, or multiple moons.
         In text-mode prints values and returns dict, gui-mode just returns dict
+        
+        Args:
+            _display_mode (str): Display mode ("text-mode" or "gui-mode") - unused in this method.
         """
         num_moons = self.get_number_of_moons()
         tmp_query_result = ""

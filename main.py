@@ -5,16 +5,16 @@ canvas display. Data is loaded from JSON files located in 'data/'.
 Comments and docstrings created with the help of AI (Cursor).
 """
 import sys
-from Functions.importJsonData import *
+from Functions.importJsonData import importJsonData
 from Classes.QueryParser import QueryParser
 from Classes.SolarSystem import SolarSystem
 from Classes.QueryResult import QueryResult
 
-# Global display mode text
+# Global display mode constants
 text_mode = "text-mode"
 gui_mode = "gui-mode"
 
-# Global display mode text
+# JSON file paths
 planet_json_path = "./data/planets.json"
 dwarf_planet_json_path = "./data/dwarf_planets.json"
   
@@ -31,7 +31,7 @@ def main(display_mode):
         print(f'There was an issue importing the planet json ( {planet_data["error"]} )')
         sys.exit(1)
     
-    # Load the planet data from json into dictionaries.  
+    # Load the dwarf planet data from json into dictionaries.  
     dwarf_planet_data = importJsonData(dwarf_planet_json_path)
     if "error" in dwarf_planet_data:
         print(f'There was an issue importing the dwarf planet json ( {dwarf_planet_data["error"]} )')
@@ -65,7 +65,12 @@ def main(display_mode):
         solar_system_gui = SolarSystemGui(the_solar_system, the_query)
         solar_system_gui.mainloop()
       
-if __name__ == "__main__":
+def run_application():
+    """Main entry point for the Solar System application.
+    
+    Handles command line arguments and user input to determine display mode,
+    then initializes and runs the application.
+    """
     input_mode = text_mode
     # Check for display mode as a param.
     if len(sys.argv) > 1:
@@ -85,3 +90,6 @@ if __name__ == "__main__":
                 input_mode = user_input
                 
     main(input_mode)
+
+if __name__ == "__main__":
+    run_application()

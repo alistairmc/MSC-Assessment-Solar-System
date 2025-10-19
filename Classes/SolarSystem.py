@@ -1,4 +1,8 @@
 """Core container for `Planet` and dwarf planet objects and name utilities.
+
+This module provides the `SolarSystem` class which serves as the main data
+container for managing planets and dwarf planets, including search functionality,
+statistical operations, and formatted output methods.
 Comments and docstrings created with the help of AI (Cursor).
 """
 from Classes.Planet import Planet
@@ -13,6 +17,9 @@ class SolarSystem:
     """
     def __populatePlanets(self, planets, ptyp):
         """Create 'Planet' objects from raw dictionaries.
+        
+        Private helper method to convert raw planet data dictionaries
+        into Planet objects with the specified type.
 
         Args:
             planets (list[dict]): Input list of planet dictionaries.
@@ -22,8 +29,8 @@ class SolarSystem:
             list[Planet]: Constructed Planet objects.
         """
         return_planets = []
-        for i in range(len(planets)):
-            return_planets.append(Planet(planets[i]["name"], planets[i]["description"], planets[i]["mass"], planets[i]["diameter_km"], planets[i]["distance_from_sun"], planets[i]["moons"], ptyp))    
+        for planet in planets:
+            return_planets.append(Planet(planet["name"], planet["description"], planet["mass"], planet["diameter_km"], planet["distance_from_sun"], planet["moons"], ptyp))    
         return return_planets
         
     def __init__(self, name, planet_data = None, dwarf_planet_data = None):

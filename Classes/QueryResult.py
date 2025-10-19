@@ -1,7 +1,7 @@
 """Domain model for query result used throughout the application.
 
-Defines the `Planet` class and simple helpers to present key properties in a
-human-readable format for text-mode output.
+Defines the `QueryResult` class to store and manage query results
+from solar system queries, including planet information and display data.
 Comments and docstrings created with the help of AI (Cursor).
 """
 class QueryResult:
@@ -27,6 +27,17 @@ class QueryResult:
         self.query_result = query_result   
     
     def set_query_result(self, query_result = "", name = "", description = "", mass = "", distance_from_sun = "", moons = "", ptyp = ""):
+        """Set all query result properties.
+        
+        Args:
+            query_result (str): The main query result text.
+            name (str): Name of the celestial body.
+            description (str): Description of the body.
+            mass (str): Formatted mass string.
+            distance_from_sun (str): Formatted distance string.
+            moons (str): Formatted moons string.
+            ptyp (str): Body type (planet/dwarf planet).
+        """
         self.name = name
         self.ptyp = ptyp
         self.mass = mass

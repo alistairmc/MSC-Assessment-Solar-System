@@ -73,7 +73,20 @@ class QueryParser:
         print(f"Running in {self._display_mode}")
         
     def get_query_result(self):
+        """Get the current query result object.
+        
+        Returns:
+            QueryResult: The current query result instance.
+        """
         return self._query_result
+    
+    def get_solar_system(self):
+        """Get the solar system object.
+        
+        Returns:
+            SolarSystem: The solar system instance.
+        """
+        return self._query_solar_system
     
     def __get_items_from_list(self, the_list):
         """Return matched items from the given list based on current query words.
@@ -360,17 +373,17 @@ class QueryParser:
         return tmp_return_item
     
     def process_query(self):
-        """Produce a response for the current parsed query. 
-        I was not happy with the complexity of this functions
-        I have refactored it to reducer if nesting and elif use
-        I have also renamed vars for readability and function, 
-        code refactor is based on suggestions from AI (Cursor) but not done by AI.
-        This refactor was done after test were implemented and all tests pass after rework.
+        """Produce a response for the current parsed query.
+        
+        This method processes the parsed query and routes it to appropriate
+        rendering methods based on the query content. The logic has been
+        refactored to reduce nesting and improve readability.
 
         Returns:
-            dict {
-                "q_status": "",
-                "msg": "",
+            dict: Query result dictionary with status and message:
+                {
+                    "q_status": str,  # "result", "no_result", "help", or "exit"
+                    "msg": str        # Response message or method name
                 }
         """
         # Calculate buckets used for routing of awnsers.
