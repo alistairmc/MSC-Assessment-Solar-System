@@ -10,10 +10,7 @@ from Functions.importJsonData import importJsonData
 from Classes.SolarSystem import SolarSystem
 from Classes.QueryParser import QueryParser
 from Classes.QueryResult import QueryResult
-
-# Global display mode text
-text_mode = "text-mode"
-gui_mode = "gui-mode"
+from Classes.Constants import DisplayModes, QueryStatus
 
 class QueryParserTest(unittest.TestCase):
     """Test cases for QueryParser integrated with a real SolarSystem dataset."""
@@ -24,7 +21,7 @@ class QueryParserTest(unittest.TestCase):
         self.the_solar_system = SolarSystem(
             "The Solar System", self.planet_data, self.dwarf_planet_data)
         self.query_result = QueryResult()
-        self.query = QueryParser(self.the_solar_system, text_mode, self.query_result)
+        self.query = QueryParser(self.the_solar_system, DisplayModes.TEXT_MODE, self.query_result)
         self.query_list = ["Tell me everything about Saturn?", "How massive is Neptune?", "Is Pluto in the list of planets?", "How many moons does Earth have?", "How far is Earth from the Sun", \
              "List all planets in our solar system.", "Which planet is the largest?", "How many planets are there in our solar system?", "Which planet is the smallest?",]
 
@@ -52,11 +49,11 @@ class QueryParserTest(unittest.TestCase):
             self.query.set_query(item)
             parsed = self.query.parse_query()
             result = self.query.process_query()
-            if result["q_status"] == "no_result":
+            if result["q_status"] == QueryStatus.NO_RESULT:
                 print(f"Failed: {item}")
-                self.assertEqual(result["q_status"], "result")
+                self.assertEqual(result["q_status"], QueryStatus.RESULT)
             else:
-                self.assertEqual(result["q_status"], "result")
+                self.assertEqual(result["q_status"], QueryStatus.RESULT)
     
     def test_process_query_no_result(self):
         """Fail result test no_result is returned"""
@@ -71,14 +68,14 @@ class QueryParserTest(unittest.TestCase):
         self.query.set_query("help")
         self.query.parse_query()
         result = self.query.process_query()
-        self.assertEqual(result["q_status"], "help")
+        self.assertEqual(result["q_status"], QueryStatus.HELP)
 
     def test_exit_returns_exit(self):
         """process_query should return the string 'exit' when 'exit' is parsed."""
         self.query.set_query("exit")
         self.query.parse_query()
         result = self.query.process_query()
-        self.assertEqual(result["q_status"], "exit")
+        self.assertEqual(result["q_status"], QueryStatus.EXIT)
 
     def test_parse_sets_status_true_for_known_planet(self):
         """A known planet token should set status True and appear in planets list."""

@@ -9,14 +9,7 @@ from Functions.importJsonData import importJsonData
 from Classes.QueryParser import QueryParser
 from Classes.SolarSystem import SolarSystem
 from Classes.QueryResult import QueryResult
-
-# Global display mode constants
-text_mode = "text-mode"
-gui_mode = "gui-mode"
-
-# JSON file paths
-planet_json_path = "./data/planets.json"
-dwarf_planet_json_path = "./data/dwarf_planets.json"
+from Classes.Constants import DisplayModes, DataPaths, QueryStatus
   
 def main(display_mode):
     """Run the Solar System application.
@@ -26,13 +19,13 @@ def main(display_mode):
     """
     
     # Load the planet data from json into dictionaries.
-    planet_data = importJsonData(planet_json_path)
+    planet_data = importJsonData(DataPaths.PLANETS_JSON)
     if "error" in planet_data:
         print(f'There was an issue importing the planet json ( {planet_data["error"]} )')
         sys.exit(1)
     
     # Load the dwarf planet data from json into dictionaries.  
-    dwarf_planet_data = importJsonData(dwarf_planet_json_path)
+    dwarf_planet_data = importJsonData(DataPaths.DWARF_PLANETS_JSON)
     if "error" in dwarf_planet_data:
         print(f'There was an issue importing the dwarf planet json ( {dwarf_planet_data["error"]} )')
         sys.exit(1)
@@ -44,7 +37,7 @@ def main(display_mode):
     the_query_result = QueryResult()
     the_query = QueryParser(the_solar_system, display_mode, the_query_result)
     
-    if display_mode == text_mode:
+    if display_mode == DisplayModes.TEXT_MODE:
         # Main loop
         exit_state = False
         while not exit_state:
@@ -53,14 +46,14 @@ def main(display_mode):
             the_query.parse_query()
             search_result = the_query.process_query()
             match search_result["q_status"]:
-                case "exit":
+                case QueryStatus.EXIT:
                     print(search_result["msg"])
                     exit_state = True
-                case "help":
+                case QueryStatus.HELP:
                     print(search_result["msg"])
-                case "no_result":
+                case QueryStatus.NO_RESULT:
                     print(search_result["msg"])   
-    elif display_mode == gui_mode:        
+    elif display_mode == DisplayModes.GUI_MODE:        
         from Classes.SolarSystemGui import SolarSystemGui
         solar_system_gui = SolarSystemGui(the_solar_system, the_query)
         solar_system_gui.mainloop()
@@ -71,22 +64,22 @@ def run_application():
     Handles command line arguments and user input to determine display mode,
     then initializes and runs the application.
     """
-    input_mode = text_mode
+    input_mode = DisplayModes.TEXT_MODE
     # Check for display mode as a param.
     if len(sys.argv) > 1:
         input_param = sys.argv[1]
         # Check input is valid
-        if input_param == text_mode or input_param == gui_mode:
+        if input_param == DisplayModes.TEXT_MODE or input_param == DisplayModes.GUI_MODE:
             input_mode = input_param
     else:
-        user_input = input(f"Please select a view mode type either {text_mode} or {gui_mode}, pressing enter will default to {text_mode}: ")
+        user_input = input(f"Please select a view mode type either {DisplayModes.TEXT_MODE} or {DisplayModes.GUI_MODE}, pressing enter will default to {DisplayModes.TEXT_MODE}: ")
         # Check input is valid
-        if user_input == text_mode or user_input == gui_mode:
+        if user_input == DisplayModes.TEXT_MODE or user_input == DisplayModes.GUI_MODE:
             input_mode = user_input
         else:
-            user_input = input(f"You typed the mode incorrectly type either {text_mode} or {gui_mode}, an incorrect value will default to {text_mode}: ")
+            user_input = input(f"You typed the mode incorrectly type either {DisplayModes.TEXT_MODE} or {DisplayModes.GUI_MODE}, an incorrect value will default to {DisplayModes.TEXT_MODE}: ")
             # Check input is valid
-            if user_input == text_mode or user_input == gui_mode:
+            if user_input == DisplayModes.TEXT_MODE or user_input == DisplayModes.GUI_MODE:
                 input_mode = user_input
                 
     main(input_mode)

@@ -7,6 +7,7 @@ UI commands, and then produces appropriate console output using a provided
 Comments and docstrings created with the help of AI (Cursor).
 """
 import re
+from Classes.Constants import DisplayModes, QueryStatus, UICommands, QueryKeywords, DefaultMessages
 
 class QueryParser:
     """Parse natural-language-like queries for solar system lookups.
@@ -44,18 +45,18 @@ class QueryParser:
         self._moon_list = solar_system.get_list_of_all_moon_names()
         self._planet_list = solar_system.get_list_of_planet_names()
         self._dwarf_planet_list = solar_system.get_list_of_dwarf_planet_names()
-        self._sun = ["Sun", "sun"]
-        self._mass_direct_alt_words = ["Big", "Small", "Massive", "Mass", "big", "small", "massive", "mass", "Size", "size"]
-        self._planet_direct_alt_words = ["Many", "many", "List", "list"]
-        self._moons_direct_alt_words = ["Moon", "Moons",  "moon", "moons"]
-        self._solar_system_alt_words = ["Planets", "planets", "Planet", "planet"]
-        self._solar_system_mass_large_words = ["Largest", "largest", "Biggest", "biggest"]
-        self._solar_system_mass_small_words = ["Smallest", "smallest", "littlest", "littlest"]
-        self._sun_alt_words = ["Close", "Far", "Distance", "close", "far", "distance"]
-        self._data_properties_everything_words = ["List", "list", "Everything", "All", "everything", "all"]
-        self._data_properties = ["Moons", "moons"] + self._mass_direct_alt_words + self._data_properties_everything_words
+        self._sun = QueryKeywords.SUN_WORDS
+        self._mass_direct_alt_words = QueryKeywords.MASS_WORDS
+        self._planet_direct_alt_words = QueryKeywords.PLANET_WORDS
+        self._moons_direct_alt_words = QueryKeywords.MOON_WORDS
+        self._solar_system_alt_words = QueryKeywords.SOLAR_SYSTEM_WORDS
+        self._solar_system_mass_large_words = QueryKeywords.LARGEST_WORDS
+        self._solar_system_mass_small_words = QueryKeywords.SMALLEST_WORDS
+        self._sun_alt_words = QueryKeywords.DISTANCE_WORDS
+        self._data_properties_everything_words = QueryKeywords.EVERYTHING_WORDS
+        self._data_properties = QueryKeywords.MOON_WORDS + self._mass_direct_alt_words + self._data_properties_everything_words
         self._question_words = ["Which", "which"] + self._planet_direct_alt_words + self._moons_direct_alt_words + self._solar_system_alt_words + self._solar_system_mass_large_words + self._solar_system_mass_small_words + self._sun_alt_words
-        self._ui_words = ["Help", "Exit", "Quit", "help", "exit", "quit"]
+        self._ui_words = UICommands.ALL_COMMANDS
         self._parsed_query = {
                     "status": True,
                     "planets": [],
@@ -65,9 +66,9 @@ class QueryParser:
                     "data_properties": [],
                     "question_words": []
                 }
-        self._default_return_item_txt = "No valid query to search, try 'help' for instructions."
+        self._default_return_item_txt = DefaultMessages.NO_VALID_QUERY
         self._default_return_item = {
-                            "q_status": "no_result",
+                            "q_status": QueryStatus.NO_RESULT,
                             "msg": self._default_return_item_txt,
                         }
         print(f"Running in {self._display_mode}")
@@ -223,7 +224,7 @@ class QueryParser:
 
     def _render_sun_message(self):
         """Print a hint when the query refers to the Sun without specifics."""
-        tmp_output_text = "I have no specific information on the Sun, you can ask questions like 'How far is pluto from the sun?'."
+        tmp_output_text = DefaultMessages.SUN_MESSAGE
         self._query_result.set_query_result(tmp_output_text) 
         print(tmp_output_text) 
         
@@ -263,7 +264,7 @@ class QueryParser:
             self._query_result.set_query_result(self._default_return_item_txt) 
             return False
         tmp_output_text = f"{the_planet} is in the list of planets."
-        if self._display_mode == "text-mode":
+        if self._display_mode == DisplayModes.TEXT_MODE:
             self._query_result.set_query_result(tmp_output_text) 
             print(tmp_output_text)
             return True
@@ -281,7 +282,7 @@ class QueryParser:
         if not the_planet:
             return False
         tmp_output_text = f"{the_planet} is in the list of dwarf planets."
-        if self._display_mode == "text-mode":
+        if self._display_mode == DisplayModes.TEXT_MODE:
             self._query_result.set_query_result(tmp_output_text) 
             print(tmp_output_text)
             return True
@@ -299,7 +300,7 @@ class QueryParser:
         if not the_planet:
             return False
         tmp_output_text = f"{the_planet} is not in the list of planets or dwarf planets."
-        if self._display_mode == "text-mode":
+        if self._display_mode == DisplayModes.TEXT_MODE:
             self._query_result.set_query_result(tmp_output_text) 
             print(tmp_output_text)
             return True
@@ -349,23 +350,23 @@ class QueryParser:
         tmp_return_item = self._default_return_item
         for ui_word in self._parsed_query["ui_words"]:
             match ui_word.lower():
-                case "help":
+                case UICommands.HELP:
                     self._query_result.set_query_result()
                     tmp_return_item = {
-                        "q_status": "help",
-                        "msg": "To use this system type a query about a planet, use Exit to quit the application or help for this message."
+                        "q_status": QueryStatus.HELP,
+                        "msg": DefaultMessages.HELP_MESSAGE
                     }
-                case "exit":
+                case UICommands.EXIT:
                     self._query_result.set_query_result()
                     tmp_return_item = {
-                        "q_status": "exit",
-                        "msg": "Thanks for using this application, Goodbye!"
+                        "q_status": QueryStatus.EXIT,
+                        "msg": DefaultMessages.EXIT_MESSAGE
                     }
-                case "quit":
+                case UICommands.QUIT:
                     self._query_result.set_query_result()
                     tmp_return_item = {
-                        "q_status": "exit",
-                        "msg": "Thanks for using this application, Goodbye!"
+                        "q_status": QueryStatus.EXIT,
+                        "msg": DefaultMessages.EXIT_MESSAGE
                     }
                 case _:
                     tmp_return_item = None
@@ -424,38 +425,38 @@ class QueryParser:
     
             if query_planet_present and query_word_largest and not query_word_count:
                 self._render_largest_planet()
-                return {"q_status": "result", "msg": "_render_largest_planet()"}
+                return {"q_status": QueryStatus.RESULT, "msg": "_render_largest_planet()"}
             if query_planet_present and query_word_smallest and not query_word_count:
                 self._render_smallest_planet()
-                return {"q_status": "result", "msg": "_render_smallest_planet()"}
+                return {"q_status": QueryStatus.RESULT, "msg": "_render_smallest_planet()"}
             if query_planet_present and query_word_count and not query_word_all_prop:
                 self._render_number_planets()
-                return {"q_status": "result", "msg": "_render_number_planets()"}
+                return {"q_status": QueryStatus.RESULT, "msg": "_render_number_planets()"}
             if query_planet_present and query_word_count and query_word_all_prop:
                 self._render_combined_planet_list()
-                return {"q_status": "result", "msg": "_render_combined_planet_list()"}
+                return {"q_status": QueryStatus.RESULT, "msg": "_render_combined_planet_list()"}
             
         # Sun-only mention.
         if len(sun) == 1 and len(query_bodies) == 0:
             self._render_sun_message()
-            return {"q_status": "result", "msg": "_render_sun_message()"}
+            return {"q_status": QueryStatus.RESULT, "msg": "_render_sun_message()"}
 
         # Distance from the Sun for a single body.
         if len(sun) == 1 and len(query_bodies) == 1:
             self._render_single_distance_from_sun_result(query_bodies[0])
-            return {"q_status": "result", "msg": f"_render_single_distance_from_sun_result({query_bodies[0]})"}
+            return {"q_status": QueryStatus.RESULT, "msg": f"_render_single_distance_from_sun_result({query_bodies[0]})"}
 
         # More than one body mentioned return warning.
         if p_dp_m_s_count >= 2:
             return {
-                "q_status": "no_result",
+                "q_status": QueryStatus.NO_RESULT,
                 "msg": f"You have entered {p_dp_m_s_count} planets, only 1 planet or dwarf planet can be processed in a single query."
             }
 
         # Exactly one body and no params return full info.
         if p_dp_m_s_count == 1 and query_word_count == 0 and datp_count == 0:
             self._render_single_full_result(query_bodies[0])
-            return {"q_status": "result", "msg": f"_render_single_full_result({query_bodies[0]})"}
+            return {"q_status": QueryStatus.RESULT, "msg": f"_render_single_full_result({query_bodies[0]})"}
 
         # Exactly one body with parameters.
         if p_dp_m_s_count == 1 and (datp_count >= 1 or query_word_count >= 1):
@@ -464,24 +465,24 @@ class QueryParser:
                 for tmp_property in data_properties:
                     if tmp_property in self._data_properties_everything_words:
                         self._render_single_full_result(query_bodies[0])
-                        return {"q_status": "result", "msg": f"_render_single_full_result({query_bodies[0]})"}
+                        return {"q_status": QueryStatus.RESULT, "msg": f"_render_single_full_result({query_bodies[0]})"}
                     if tmp_property in self._mass_direct_alt_words:
                         self._render_single_mass_result(query_bodies[0])
-                        return {"q_status": "result", "msg": f"_render_single_mass_result({query_bodies[0]})"}
+                        return {"q_status": QueryStatus.RESULT, "msg": f"_render_single_mass_result({query_bodies[0]})"}
                     if tmp_property in self._moons_direct_alt_words:
                         self._render_single_moons_result(query_bodies[0])
-                        return {"q_status": "result", "msg": f"_render_single_moons_result({query_bodies[0]})"}
+                        return {"q_status": QueryStatus.RESULT, "msg": f"_render_single_moons_result({query_bodies[0]})"}
 
             # Question words like membership in planets list.
             if len(question_words) >= 1 and "Planets" in question_words:
                 if query_bodies[0] in self._planet_list:
                     self._render_in_planet_list(query_bodies[0])
-                    return {"q_status": "result", "msg": f"_render_in_planet_list({query_bodies[0]})"}
+                    return {"q_status": QueryStatus.RESULT, "msg": f"_render_in_planet_list({query_bodies[0]})"}
                 if query_bodies[0] in self._dwarf_planet_list:
                     self._render_in_dwarf_planet_list(query_bodies[0])
-                    return {"q_status": "result", "msg": f"_render_in_dwarf_planet_list({query_bodies[0]})"}
+                    return {"q_status": QueryStatus.RESULT, "msg": f"_render_in_dwarf_planet_list({query_bodies[0]})"}
                 self._render_not_in_either_list(query_bodies[0])
-                return {"q_status": "result", "msg": f"_render_not_in_either_list({query_bodies[0]})"}
+                return {"q_status": QueryStatus.RESULT, "msg": f"_render_not_in_either_list({query_bodies[0]})"}
 
         # Fallback.
         return self._default_return_item

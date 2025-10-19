@@ -4,6 +4,7 @@ Defines the `Planet` class and simple helpers to present key properties in a
 human-readable format for text-mode output.
 Comments and docstrings created with the help of AI (Cursor).
 """
+from Classes.Constants import DisplayModes, PlanetProperties
 class Planet:
     """Represent a planet or dwarf planet in the solar system.
 
@@ -35,10 +36,10 @@ class Planet:
         self.name = name
         self.description = description
         self.mass = mass
-        self.mass_unit = "x 10 to the power of 24 kg"
+        self.mass_unit = PlanetProperties.MASS_UNIT
         self.diameter_km = diameter_km
         self.distance_from_sun = distance_from_sun
-        self.distance_from_sun_unit = "billion km"
+        self.distance_from_sun_unit = PlanetProperties.DISTANCE_UNIT
         self.moons = moons
         self.ptyp = ptyp if ptyp is not None else []
         self.selected = selected
@@ -90,7 +91,7 @@ class Planet:
             "query_result": f"Here is all the info I have for {self.name}."
         }
         
-        if display_mode == "text-mode":
+        if display_mode == DisplayModes.TEXT_MODE:
             print(return_val["query_result"])
             print(f"Name: {return_val["Name"]}")
             print(f"Type: {return_val["Type"]}")
@@ -116,7 +117,7 @@ class Planet:
             "query_result": f"The mass of {self.name} is {self.get_formated_mass()}."
         }
         
-        if display_mode == "text-mode":
+        if display_mode == DisplayModes.TEXT_MODE:
             print(return_val["query_result"])
         
         return return_val 
@@ -136,7 +137,7 @@ class Planet:
             "query_result": f"{self.name} is {self.get_formated_distance_from_sun()} from the Sun."
         }
         
-        if display_mode == "text-mode":
+        if display_mode == DisplayModes.TEXT_MODE:
             print(return_val["query_result"])
             
         return return_val 

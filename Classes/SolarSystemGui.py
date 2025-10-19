@@ -7,6 +7,7 @@ Comments and docstrings created with the help of AI (Cursor).
 # https://www.hashbangcode.com/article/using-events-tkinter-canvas-elements-python
 import sys
 import tkinter as tk
+from Classes.Constants import QueryStatus, GUIConstants
 
 class SolarSystemGui(tk.Tk):
     """Thin wrapper around 'tkinter.Canvas' with convenience drawing helpers.""" 
@@ -18,20 +19,20 @@ class SolarSystemGui(tk.Tk):
             query_parser (QueryParser): The query parser for handling user input.
         """
         super().__init__()
-        self.ui_width = 1050
-        self.ui_height = 768
-        self.ui_title = "Solar System Information"
-        self.ui_bg_color = "black"
+        self.ui_width = GUIConstants.WINDOW_WIDTH
+        self.ui_height = GUIConstants.WINDOW_HEIGHT
+        self.ui_title = GUIConstants.WINDOW_TITLE
+        self.ui_bg_color = GUIConstants.BACKGROUND_COLOR
         self.solar_system_ui_height = self.ui_height
         self.solar_system = solar_system
         self.query_parser = query_parser
-        self._default_light_color = "#84FF84"
-        self._default_light_fill_color = "#006600"
-        self._default_color = "#009900"
-        self._default_fill_color = "#002200"
-        self._default_dark_color = "#004900"
-        self._default_dark_fill_color = "#001100"
-        self._default_line_width = 3
+        self._default_light_color = GUIConstants.LIGHT_COLOR
+        self._default_light_fill_color = GUIConstants.LIGHT_FILL_COLOR
+        self._default_color = GUIConstants.DEFAULT_COLOR
+        self._default_fill_color = GUIConstants.DEFAULT_FILL_COLOR
+        self._default_dark_color = GUIConstants.DARK_COLOR
+        self._default_dark_fill_color = GUIConstants.DARK_FILL_COLOR
+        self._default_line_width = GUIConstants.DEFAULT_LINE_WIDTH
         self._user_text_input_value = tk.StringVar()
         self._planets_gfx = []
         self._dwarf_planets_gfx = []
@@ -226,11 +227,11 @@ class SolarSystemGui(tk.Tk):
         Args:
             search_result (dict): Query result dictionary with status and message.
         """
-        if search_result["q_status"] == "exit":
+        if search_result["q_status"] == QueryStatus.EXIT:
             sys.exit(1)
-        elif search_result["q_status"] == "result":
+        elif search_result["q_status"] == QueryStatus.RESULT:
             self.canvas.itemconfigure(self.canvas_query_result_text, text=self.query_parser.get_query_result().query_result)
-        elif search_result["q_status"] == "no_result" or search_result["q_status"] == "help":
+        elif search_result["q_status"] == QueryStatus.NO_RESULT or search_result["q_status"] == QueryStatus.HELP:
             self.canvas.itemconfigure(self.canvas_query_result_text, text=search_result["msg"])
 
         # Clear or set planet info
