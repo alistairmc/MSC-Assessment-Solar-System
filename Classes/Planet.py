@@ -122,6 +122,46 @@ class Planet:
         
         return return_val 
     
+    def render_largest(self, display_mode):
+        """Print only the largest body's name and mass with units.
+
+        In text-mode prints values and returns dict, gui-mode just returns dict
+        """
+        return_val = {
+            "Name": self.name,
+            "Type": self.ptyp.title(),
+            "Mass": self.get_formated_mass(),
+            "Distance_from_the_sun": self.get_formated_distance_from_sun(),
+            "Moons": self.get_formated_moons(),
+            "Description": self.description,
+            "query_result": f"{self.name} is the largest {self.ptyp}, with a mass of {self.get_formated_mass()}."
+        }
+        
+        if display_mode == DisplayModes.TEXT_MODE:
+            print(return_val["query_result"])
+        
+        return return_val 
+
+    def render_smallest(self, display_mode):
+        """Print only the smallest body's name and mass with units.
+
+        In text-mode prints values and returns dict, gui-mode just returns dict
+        """
+        return_val = {
+            "Name": self.name,
+            "Type": self.ptyp.title(),
+            "Mass": self.get_formated_mass(),
+            "Distance_from_the_sun": self.get_formated_distance_from_sun(),
+            "Moons": self.get_formated_moons(),
+            "Description": self.description,
+            "query_result": f"{self.name} is the smallest {self.ptyp}, with a mass of {self.get_formated_mass()}."
+        }
+        
+        if display_mode == DisplayModes.TEXT_MODE:
+            print(return_val["query_result"])
+        
+        return return_val 
+
     def render_distance_from_sun(self, display_mode):
         """Print only the body's name and distance from the Sun with units.
 

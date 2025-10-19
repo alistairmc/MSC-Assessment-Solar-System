@@ -251,7 +251,7 @@ class QueryParser:
         if not largest_planet:
             self._query_result.set_query_result(self._default_return_item_txt) 
             return False
-        render_result = largest_planet.render_mass(self._display_mode)
+        render_result = largest_planet.render_largest(self._display_mode)
         self._query_result.set_query_result(f"{render_result["Name"]} is the largest planet. {render_result["query_result"]}", render_result["Name"], render_result["Description"], render_result["Mass"], render_result["Distance_from_the_sun"], render_result["Moons"], render_result["Type"])  
         return True
     
@@ -261,7 +261,7 @@ class QueryParser:
         if not smallest_planet:
             self._query_result.set_query_result(self._default_return_item_txt) 
             return False
-        render_result = smallest_planet.render_mass(self._display_mode)
+        render_result = smallest_planet.render_smallest(self._display_mode)
         self._query_result.set_query_result(f"{render_result["Name"]} is the smallest planet. {render_result["query_result"]}", render_result["Name"], render_result["Description"], render_result["Mass"], render_result["Distance_from_the_sun"], render_result["Moons"], render_result["Type"])  
         return True
     
@@ -271,7 +271,7 @@ class QueryParser:
         if not smallest_dwarf_planet:
             self._query_result.set_query_result(self._default_return_item_txt) 
             return False
-        render_result = smallest_dwarf_planet.render_mass(self._display_mode)
+        render_result = smallest_dwarf_planet.render_smallest(self._display_mode)
         self._query_result.set_query_result(f"{render_result["Name"]} is the smallest dwarf planet. {render_result["query_result"]}", render_result["Name"], render_result["Description"], render_result["Mass"], render_result["Distance_from_the_sun"], render_result["Moons"], render_result["Type"])  
         return True
     
@@ -281,7 +281,7 @@ class QueryParser:
         if not largest_dwarf_planet:
             self._query_result.set_query_result(self._default_return_item_txt) 
             return False
-        render_result = largest_dwarf_planet.render_mass(self._display_mode)
+        render_result = largest_dwarf_planet.render_smallest(self._display_mode)
         self._query_result.set_query_result(f"{render_result["Name"]} is the largest dwarf planet. {render_result["query_result"]}", render_result["Name"], render_result["Description"], render_result["Mass"], render_result["Distance_from_the_sun"], render_result["Moons"], render_result["Type"])  
         return True
     
