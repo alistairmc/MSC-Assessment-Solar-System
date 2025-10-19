@@ -42,6 +42,11 @@ In addition to running the unit tests, I will do comprehensive user testing, try
 - How far is Neptune from the Sun?
 - Distance of Mars from the Sun
 
+**UI Queries:**
+- help
+- exit
+- quit
+
 ## GUI-mode testing
 The GUI testing will cover all the same queries as the text version with the addition of checking that each planet and dwarf planet can be clicked and updates the query. 
 
