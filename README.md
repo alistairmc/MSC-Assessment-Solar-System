@@ -11,6 +11,7 @@ AI is used for shaping parts of the activity. This includes initial outlining, c
 - Bug fixes and code improvements implemented with AI assistance (Cursor).
 - Query logic enhancements for dwarf planet specific queries implemented with AI assistance (Cursor), following exsisting application design patterns.
 - Test updates and validation for new dwarf planet functionality completed with AI assistance (Cursor).
+- AI Transparency Analysis was performed with AI assistance (Cursor).
 
 A detailed breakdowm of AITS analysis can be found in AI_Transparency_Analysis.md
 
